@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jesús Alfonso Luna — Del hilo al dato</title>
+<meta name="theme-color" content="#070B14">
+<meta name="description" content="Más de 6 años convirtiendo los datos de una compañía en decisiones de negocio: Business Intelligence, SQL, SAP HANA, Tableau, Python y automatización. Ciudad de México.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23070B14'/%3E%3Cpath d='M18 70 C38 20 62 90 82 30' stroke='%23D8BE86' stroke-width='8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070B14;--tx:#F2F0EA;--tx2:#C3CCDF;--tx3:#98A5C0;--ac:#D8BE86;--ar:216,190,134;--ln:rgba(170,185,215,.14);--sa:'Geist',system-ui,sans-serif;--sf:'Instrument Serif',Georgia,serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--tx);font:300 17px/1.65 var(--sa);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ac);color:#000;padding:8px 16px;border-radius:99px;z-index:200}.skip:focus{left:8px}
+.w{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
+section{position:relative;padding:clamp(90px,12vw,170px) 0}
+h1,h2,h3{font-weight:600;letter-spacing:-.045em;line-height:.98}
+h2{font-size:clamp(38px,6.2vw,92px);margin-bottom:clamp(36px,5vw,70px);max-width:15ch}h2 em{font-family:var(--sf);font-weight:400;color:var(--ac)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);margin-bottom:22px}.eyebrow::before{content:"";width:28px;height:1px;background:var(--ac)}
+.sf{font-family:var(--sf);font-style:italic;font-weight:400}
+.lead{color:var(--tx2);font-size:18px;max-width:60ch;margin:-22px 0 44px}
+/* cristal sobrio */
+.gl{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(150deg,rgba(26,36,58,.8),rgba(14,20,34,.84));border:1px solid rgba(190,205,235,.1);box-shadow:inset 0 1px 0 rgba(190,205,235,.1),0 16px 34px -24px rgba(0,0,0,.8)}
+.nv,.badge,.pt figcaption,.cb{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.gl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(340px circle at var(--x,50%) var(--y,0),rgba(var(--ar),.09),transparent 60%)}.gl:hover::after{opacity:1}
+#thr{position:absolute;left:0;top:0;width:100%;height:100vh;z-index:0;pointer-events:none}
+.vg{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 35%,transparent 50%,rgba(3,5,10,.4))}
+.grain{display:none}
+main,footer{position:relative;z-index:2}
+.pg{position:fixed;left:0;top:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--ac);z-index:120}
+.nv{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:6px;padding:7px 8px 7px 22px;border-radius:99px;max-width:calc(100vw - 24px);transition:transform .6s cubic-bezier(.2,.8,.2,1)}.nv.hd{transform:translate(-50%,-170%)}
+.lg{font-weight:600;letter-spacing:-.03em;text-decoration:none;margin-right:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:10px}.lg .mk{width:34px;height:auto;flex:none}
+.pl{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}.pl.out{opacity:0;visibility:hidden}.pl svg{width:min(340px,62vw)}
+.pl .pc{position:absolute;left:clamp(20px,5vw,56px);bottom:clamp(20px,5vw,48px);font:400 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--tx3)}
+.px1,.px2{fill:none;stroke:#F2F0EA;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:pd 1.1s cubic-bezier(.22,1,.36,1) .1s forwards}.px2{animation-delay:.4s}
+.px3{fill:none;stroke:#D8BE86;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:pd 1.5s cubic-bezier(.65,0,.35,1) .7s forwards}
+.px4{fill:#D8BE86;transform-box:fill-box;transform-origin:center;transform:scale(0);animation:pp .6s cubic-bezier(.22,1,.36,1) 2s forwards}
+@keyframes pd{to{stroke-dashoffset:0}}@keyframes pp{to{transform:scale(1)}}
+.ln{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.ln a{font-size:13px;color:var(--tx2);text-decoration:none;padding:9px 14px;border-radius:99px;white-space:nowrap;transition:.2s}.ln a:hover{color:var(--tx);background:rgba(190,205,235,.08)}
+.k{white-space:nowrap;font-size:12px;color:var(--tx3);border:1px solid var(--ln);border-radius:8px;padding:3px 8px;background:rgba(190,205,235,.05);cursor:pointer}
+.b{display:inline-flex;align-items:center;gap:8px;padding:15px 30px;border-radius:99px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid rgba(190,205,235,.2);background:rgba(190,205,235,.04);cursor:pointer;transition:background .3s,border-color .3s,box-shadow .3s,transform .25s}
+.b:hover{border-color:rgba(190,205,235,.5);background:rgba(190,205,235,.1)}.b.p{background:var(--ac);color:#0A0F1A;border-color:var(--ac)}.b.p:hover{background:#E6D2A4;box-shadow:0 0 50px -8px var(--ac)}.nv .b{padding:10px 20px;font-size:13px}.btns{display:flex;flex-wrap:wrap;gap:12px}
+.cu{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;z-index:150;pointer-events:none;transition:width .3s,height .3s,margin .3s}.cu.big{width:60px;height:60px;margin:-30px 0 0 -30px}
+@media(pointer:fine){.js,.js *{cursor:none!important}}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:150px 0 clamp(80px,9vw,120px)}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,5,10,.72),transparent 62%);pointer-events:none}
+.hi{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border-radius:99px;font-size:13px;color:var(--tx2);margin-bottom:30px}.badge i{width:7px;height:7px;border-radius:50%;background:var(--ac);animation:pl 2.4s infinite}@keyframes pl{50%{opacity:.25}}
+.hn{font-size:clamp(54px,11vw,190px);letter-spacing:-.06em;line-height:.88}.hn>span{display:block;overflow:hidden;padding:.08em 0}.hn .ch{display:inline-block}
+.hn .g{color:var(--ac)}
+.role{font-size:clamp(24px,3.2vw,44px);line-height:1.12;margin:clamp(22px,3vw,36px) 0 14px;max-width:24ch}
+.sub{color:var(--tx2);max-width:50ch;margin-bottom:30px}
+.fx{display:grid;grid-template-columns:repeat(3,auto);gap:0 clamp(24px,4vw,56px);padding-top:22px;border-top:1px solid var(--ln);margin-top:34px}.fx dt{font-size:12.5px;color:var(--tx3)}.fx dd{font-size:15px}
+.scr{position:absolute;right:clamp(20px,5vw,72px);bottom:clamp(80px,9vw,120px);writing-mode:vertical-rl;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--tx3);display:flex;align-items:center;gap:14px}.scr::after{content:"";width:1px;height:70px;background:linear-gradient(var(--ac),transparent);animation:sc 2.2s infinite}@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* logos */
+.lw{padding:clamp(46px,6vw,76px) 0;border-block:1px solid var(--ln);background:rgba(10,15,26,.55)}
+.lw p{text-align:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);margin-bottom:32px;padding:0 20px}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mt{display:flex;width:max-content;animation:mq 40s linear infinite}.mq:hover .mt{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lc{flex:none;width:230px;height:100px;margin:0 14px;display:flex;align-items:center;justify-content:center;padding:18px 26px;border-radius:20px;background:rgba(242,240,234,.9);transition:transform .4s,box-shadow .4s}
+.lc:hover{transform:translateY(-5px);box-shadow:0 22px 50px -20px rgba(0,0,0,.9)}
+.lc img{max-width:100%;max-height:60px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:.4s}.lc:hover img{filter:none;opacity:1}
+.lc span{display:none;font-weight:600;color:#0A0F1A}.lc.nf span{display:block}.lc.nf img{display:none}
+/* impacto */
+.bn{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.bc{padding:32px 30px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:290px}
+.bc:nth-child(1){grid-column:span 5;min-height:360px}.bc:nth-child(2){grid-column:span 7}.bc:nth-child(3){grid-column:span 4}.bc:nth-child(4){grid-column:span 4}.bc:nth-child(5){grid-column:span 4}.bc:nth-child(n+6){grid-column:span 4}
+.bc b{font-size:clamp(52px,6.6vw,110px);font-weight:600;letter-spacing:-.065em;line-height:.85;display:block;color:#fff}
+.bc p{font-size:15px;color:var(--tx2);line-height:1.5;max-width:34ch}
+.bar{height:2px;border-radius:2px;background:rgba(190,205,235,.1)}.bar i{display:block;height:100%;background:var(--ac);transform-origin:left}
+.spk{width:100%;height:60px;color:var(--ac)}
+/* habilidades: tarjetas + capsulas */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sk{padding:32px 28px;display:flex;flex-direction:column;gap:14px;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}.sk:hover{transform:translateY(-6px);border-color:rgba(var(--ar),.35)}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;border:1px solid var(--ln);background:rgba(190,205,235,.04);color:var(--ac)}.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sk h3{font-size:22px;letter-spacing:-.02em;line-height:1.15}.sk p{color:var(--tx2);font-size:15.5px;line-height:1.55}
+.stk2{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ln)}
+.sr{display:grid;grid-template-columns:200px 1fr;gap:10px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--ln)}
+.sr h4{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+.cp{display:flex;flex-wrap:wrap;gap:8px}.cp span{font-size:14px;padding:7px 16px;border-radius:99px;border:1px solid var(--ln);color:var(--tx2);background:rgba(190,205,235,.03);transition:.3s}.cp span:hover{color:var(--tx);border-color:rgba(var(--ar),.5)}
+/* demo rls */
+.dm{display:grid;grid-template-columns:320px 1fr}.dm-u{display:grid;gap:10px;padding:28px;border-right:1px solid var(--ln);align-content:start}
+.dm-u button{text-align:left;background:rgba(190,205,235,.03);border:1px solid var(--ln);border-radius:16px;padding:16px 18px;cursor:pointer;transition:.3s}.dm-u button small{display:block;color:var(--tx3);font-size:13px}.dm-u button:hover{border-color:rgba(var(--ar),.5)}.dm-u button.on{border-color:var(--ac);background:rgba(var(--ar),.08)}
+.dm-v{padding:clamp(24px,4vw,44px);display:grid;gap:26px;min-width:0}.dm-k small{color:var(--tx3);font-size:13px;display:block}.dm-k b{font-size:clamp(56px,7vw,100px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.dm-b{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;height:240px}.rb{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;text-align:center;height:100%}
+.rb i{flex:none;display:block;height:calc((100% - 58px)*var(--f));border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--ac),rgba(var(--ar),.18));transform-origin:bottom;transition:filter .6s,opacity .6s,transform .6s}.rb span{font-size:13px;color:var(--tx2)}.rb em{font-style:normal;font-size:13px}
+.rb u{position:absolute;left:0;right:0;top:42%;font-size:12px;text-decoration:none;color:var(--tx3);opacity:0;transition:opacity .5s}.rb.lk i{filter:blur(7px) grayscale(1);opacity:.25;transform:scaleY(.85)}.rb.lk em{visibility:hidden}.rb.lk u{opacity:1}
+.dm code{font:400 12.5px/1.5 ui-monospace,Menlo,monospace;color:var(--tx3);background:rgba(190,205,235,.04);border:1px solid var(--ln);border-radius:12px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+/* casos */
+.cs{position:sticky;top:calc(92px + var(--i)*16px);margin-bottom:14vh;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);padding:clamp(28px,4.5vw,60px);background:linear-gradient(150deg,#101725,#080C16);-webkit-backdrop-filter:none;backdrop-filter:none}.cs:last-child{margin-bottom:0}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.tg span{font-size:12.5px;padding:4px 14px;border-radius:99px;border:1px solid var(--ln);color:var(--tx2)}
+.cs h3{font-size:clamp(32px,4.2vw,58px);margin-bottom:28px}.cs dl{display:grid;gap:20px}.cs dt{font-size:13px;color:var(--ac);font-weight:500;margin-bottom:4px}.cs dd{color:var(--tx2);font-size:16px;max-width:54ch}
+.rs{display:flex;flex-direction:column;justify-content:space-between;gap:28px;border-left:1px solid var(--ln);padding-left:clamp(24px,4vw,52px)}.rs small{font-size:13px;color:var(--tx3);display:block;margin-bottom:10px}
+.rs b{font-size:clamp(64px,8vw,120px);font-weight:600;letter-spacing:-.06em;line-height:.85;color:#fff;display:block}
+.rs p{color:var(--tx2);margin-top:14px;max-width:26ch}.rs svg{width:100%;height:80px;color:var(--ac);overflow:visible}
+/* proyectos */
+.pj{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pc{display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}.pc:hover{transform:translateY(-6px);border-color:rgba(var(--ar),.35)}
+.pi{position:relative;height:190px;overflow:hidden;background:#0B111D}.pi img{width:100%;height:100%;object-fit:cover;filter:grayscale(.75) brightness(.7);transition:transform .8s,filter .6s}.pc:hover .pi img{transform:scale(1.05);filter:grayscale(.3) brightness(.85)}
+.pi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,11,20,.85))}
+.pi .gy{position:absolute;inset:0;display:grid;place-items:center;color:var(--ac);opacity:.9}.pi .gy svg{width:64px;height:64px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.pb{padding:26px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pb .tags{display:flex;flex-wrap:wrap;gap:6px}.pb .tags span{font-size:12px;padding:3px 12px;border-radius:99px;border:1px solid var(--ln);color:var(--tx2)}
+.pb h3{font-size:24px;letter-spacing:-.025em;line-height:1.1}.pb p{color:var(--tx2);font-size:15px;line-height:1.55}
+.pb a{margin-top:auto;font-size:14px;font-weight:500;color:var(--ac);text-decoration:none;padding-top:8px}.pb a:hover{text-decoration:underline}
+/* trayectoria */
+.tl{position:relative;display:grid;gap:clamp(24px,4vw,44px);padding-left:clamp(36px,6vw,90px)}
+.tl .thr{position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--ln)}.tl .thr i{position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:var(--ac)}
+.hp{position:relative;padding:clamp(26px,3.4vw,42px);display:grid;grid-template-columns:200px 1fr;gap:12px clamp(20px,4vw,56px)}
+.hp::before{content:"";position:absolute;left:calc(-1 * clamp(36px,6vw,90px) + 5px);top:44px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ac)}
+.hp time{font-size:14px;color:var(--ac);font-weight:500}.hp h3{font-size:clamp(28px,3.2vw,42px)}.hp .rl{color:var(--tx3);font-size:14px;margin:4px 0 14px}
+.hp ul{list-style:none;display:grid;gap:9px;color:var(--tx2);font-size:15.5px}.hp li{padding-left:20px;position:relative}.hp li::before{content:"";position:absolute;left:0;top:.85em;width:8px;height:1px;background:var(--ac)}.hp strong{color:var(--tx);font-weight:500}
+/* certificaciones: tarjetas */
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ce{padding:26px;display:flex;flex-direction:column;gap:10px;min-height:260px;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}.ce:hover{transform:translateY(-6px);border-color:rgba(var(--ar),.35)}
+.il{height:46px;min-width:110px;width:max-content;max-width:100%;border-radius:12px;background:rgba(242,240,234,.92);display:flex;align-items:center;justify-content:center;padding:6px 12px;margin-bottom:6px}.il img{max-width:100%;max-height:30px;object-fit:contain}.il span{display:none;font-size:11px;font-weight:600;color:#0A0F1A;text-align:center;line-height:1.1}.il.nf span{display:block}.il.nf img{display:none}
+.ce h3{font-size:19px;letter-spacing:-.02em;line-height:1.2}.ce .is{color:var(--tx3);font-size:14px}
+.ce .mt2{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}.ce .mt2 span{font-size:12px;padding:3px 12px;border-radius:99px;border:1px solid var(--ln);color:var(--tx2)}
+.ce a{margin-top:auto;padding-top:10px;font-size:14px;font-weight:500;color:var(--ac);text-decoration:none}.ce a:hover{text-decoration:underline}
+.oth{margin:34px 0 52px;color:var(--tx2)}.oth strong{color:var(--tx);font-weight:500}
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.kc{padding:26px;display:flex;flex-direction:column;gap:10px;text-decoration:none;min-height:190px}.kc small{font-size:13px;color:var(--tx3)}.kc h3{font-size:22px;line-height:1.1;letter-spacing:-.03em}.kc em{font-style:normal;margin-top:auto;font-size:13px;font-weight:500;color:var(--ac)}
+/* testimonios: una fila, sobria */
+.tq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tr{display:flex;width:max-content;gap:18px;animation:mq 70s linear infinite}.tq:hover .tr{animation-play-state:paused}
+blockquote{flex:none;width:min(420px,82vw);padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:240px}
+blockquote p{font:400 clamp(20px,1.9vw,25px)/1.3 var(--sf);color:var(--tx)}blockquote strong{font-weight:400;font-style:italic}
+.au{display:flex;align-items:center;gap:14px}.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ln);background:rgba(190,205,235,.06);color:var(--tx2);font-weight:500;font-size:13px;flex:none}.au h4{font-size:15px;font-weight:500}.au span{display:block;color:var(--tx3);font-size:13px}
+/* contacto */
+.ct{text-align:center}.ct h2{font-size:clamp(70px,16vw,240px);max-width:none;letter-spacing:-.07em;line-height:.85;margin-bottom:28px;color:#fff}
+.ct .sf{font-size:clamp(22px,2.6vw,34px);color:var(--tx2);max-width:28ch;margin:0 auto 44px}.ct .btns{justify-content:center;margin-bottom:70px}
+.ci{display:flex;flex-wrap:wrap;gap:24px 64px;justify-content:center;border-top:1px solid var(--ln);padding-top:34px;text-align:left}.ci small{display:block;font-size:12.5px;color:var(--tx3)}.ci a{text-decoration:none;font-weight:500}.ci a:hover{color:var(--ac)}
+footer.f{padding:30px 0 80px;border-top:1px solid var(--ln);font-size:13px;color:var(--tx3)}footer.f .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+/* retrato en el inicio */
+.pt{position:absolute;right:clamp(20px,5vw,72px);bottom:clamp(80px,9vw,120px);width:min(27vw,360px);aspect-ratio:3/4;padding:10px;border-radius:28px;transform:perspective(1000px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pt img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:20px;filter:grayscale(.15) contrast(1.03)}
+.pt figcaption{position:absolute;left:24px;bottom:24px;right:24px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-radius:99px;font-size:12.5px;color:var(--tx);background:rgba(7,11,20,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--ln)}
+.pt figcaption i{width:7px;height:7px;border-radius:50%;background:var(--ac);flex:none}
+/* sobre mí */
+.ab{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:clamp(30px,6vw,90px);align-items:center}
+.ab figure{position:relative;padding:10px;border-radius:28px;aspect-ratio:4/5}
+.ab figure img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:20px;filter:grayscale(.2)}
+.ab h2{max-width:13ch;margin-bottom:28px}
+.ab p{color:var(--tx2);margin-bottom:18px;max-width:58ch}.ab p strong{color:var(--tx);font-weight:500}
+.fc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.fc div{padding:18px;border-radius:18px;border:1px solid var(--ln);background:rgba(190,205,235,.03)}.fc b{display:block;font-size:22px;font-weight:600;letter-spacing:-.03em;color:#fff}.fc span{font-size:13px;color:var(--tx3)}
+/* diseño: layouts de Figma */
+.fg{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.fm{margin:0;cursor:zoom-in;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s}.fm:hover{transform:translateY(-6px);border-color:rgba(var(--ar),.35)}
+.fm .im{flex:1;min-height:0;background:#0B111D;overflow:hidden;padding:14px}.fm img{width:100%;height:100%;object-fit:contain;border-radius:12px;display:block;transition:transform .7s}.fm:hover img{transform:scale(1.03)}
+.fm figcaption{padding:18px 22px 22px;border-top:1px solid var(--ln)}.fm figcaption b{display:block;font-weight:500;font-size:16px}.fm figcaption span{font-size:13.5px;color:var(--tx3)}
+.fm.a{grid-column:span 7;height:520px}.fm.b2{grid-column:span 5;height:520px}.fm.c{grid-column:span 6;height:420px}.fm.d{grid-column:span 6;height:420px}.fm.e{grid-column:span 12;height:560px}
+.ev{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,56px);align-items:center}
+.ev img{width:100%;border-radius:16px;display:block}.ev .gl{padding:14px;cursor:zoom-in}
+.ev h3{font-size:clamp(26px,3vw,40px);margin-bottom:14px}.ev p{color:var(--tx2);max-width:44ch}
+/* diseño estratégico: principios */
+.pr{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:clamp(36px,5vw,60px)}
+.pn{padding:26px;display:flex;flex-direction:column;gap:12px}.pn .no{font-size:12.5px;color:var(--ac);letter-spacing:.14em}.pn h3{font-size:22px;line-height:1.12;letter-spacing:-.025em}.pn p{color:var(--tx2);font-size:15px;line-height:1.55}
+.sw{display:flex;gap:6px;margin-top:auto;padding-top:8px}.sw div{flex:1;text-align:center;font-size:10.5px;color:var(--tx3)}.sw i{display:block;height:30px;border-radius:9px;border:1px solid rgba(190,205,235,.18);margin-bottom:5px}
+.sub3{font-size:clamp(24px,2.6vw,34px);margin:clamp(44px,5vw,64px) 0 22px;letter-spacing:-.03em;font-weight:600}
+/* ruido visual: antes y después */
+.nd{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,56px);padding:clamp(24px,4vw,46px);align-items:center;margin-bottom:8px}
+.nd h3{font-size:clamp(26px,3vw,40px);margin-bottom:14px}.nd p{color:var(--tx2);max-width:42ch;margin-bottom:22px}
+.tg2{display:inline-flex;padding:4px;border-radius:99px;border:1px solid var(--ln);background:rgba(190,205,235,.04)}.tg2 button{border:0;background:transparent;padding:10px 22px;border-radius:99px;font-size:14px;cursor:pointer;color:var(--tx2);transition:.3s}.tg2 button.on{background:var(--ac);color:#0A0F1A;font-weight:500}
+.chart{--bgc:#E3E9F3;--tcol:#1B2438;border-radius:18px;padding:12px;background:var(--bgc);border:3px solid #7A8BB0;transition:background .7s,border .7s;overflow:hidden}
+.chart.clean{--bgc:#0B111D;--tcol:#F2F0EA;border:1px solid var(--ln)}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--tcol);font-family:var(--sa);transition:fill .7s,opacity .5s}
+.chart .bar{transition:fill .7s,stroke .7s,filter .7s;stroke:#000;stroke-width:2;filter:drop-shadow(5px 5px 3px rgba(0,0,0,.45))}
+.chart.clean .bar{fill:#3A4562!important;stroke:none;stroke-width:0;filter:none}.chart.clean .bar.hl{fill:#D8BE86!important}
+.chart .nz{transition:opacity .5s}.chart.clean .nz{opacity:0}
+.chart .cz{opacity:0;transition:opacity .6s}.chart.clean .cz{opacity:1}
+.chart .gridl{stroke:#6B7A99;stroke-width:1.2;stroke-dasharray:5 4}
+/* etiquetas de habilidades: neumorfismo con contraste alto */
+.sr h4{color:var(--c,var(--tx3))}
+.cp{gap:12px}
+.tag{--c:#E6CB8E;display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 14px;border-radius:99px;border:0;background:#17213A;color:#F2F0EA;font:500 14.5px var(--sa);cursor:pointer;box-shadow:7px 7px 16px rgba(0,0,0,.55),-5px -5px 12px rgba(125,145,195,.09),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s,color .25s}
+.sr .tag{--c:inherit}
+.tag .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.07)}
+.tag .n{font:500 11px var(--mo);color:#0A0F1A;background:var(--c);border-radius:99px;padding:2px 8px;min-width:22px;text-align:center}
+.tag:hover{transform:translateY(-2px);color:#fff;box-shadow:9px 9px 20px rgba(0,0,0,.6),-5px -5px 12px rgba(125,145,195,.12),inset 0 1px 0 rgba(255,255,255,.08)}
+.tag:active,.tag.on{transform:translateY(0);background:#101830;color:#fff;box-shadow:inset 4px 4px 10px rgba(0,0,0,.65),inset -3px -3px 8px rgba(125,145,195,.1)}
+.tag.on{outline:1.5px solid var(--c);outline-offset:2px}
+.tag.sm{padding:8px 14px;font-size:13.5px;--c:#E6CB8E}.tag.sm.on{background:var(--ac);color:#0A0F1A;outline:0;box-shadow:inset 3px 3px 8px rgba(0,0,0,.25)}.tag.sm.on .n{background:#0A0F1A;color:var(--ac)}
+.fl2{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.mre{display:flex;justify-content:center;margin-top:28px}
+.ce{animation:ap .6s cubic-bezier(.22,1,.36,1) both}@keyframes ap{from{opacity:0;transform:translateY(16px)}}
+/* resultados: clic para ver el detalle */
+.bc{cursor:pointer}.bc .hint{font:500 12px var(--mo);letter-spacing:.1em;color:var(--ac);text-transform:uppercase;margin-top:2px}
+.bc .how{max-height:0;opacity:0;overflow:hidden;transition:max-height .5s cubic-bezier(.22,1,.36,1),opacity .4s;color:var(--tx2);font-size:14px;line-height:1.5}.bc.open .how{max-height:180px;opacity:1}
+/* onda al hacer clic */
+.rp{position:fixed;width:14px;height:14px;margin:-7px 0 0 -7px;border:1.5px solid var(--ac);border-radius:50%;pointer-events:none;z-index:160;animation:rp .7s ease-out forwards}@keyframes rp{to{transform:scale(6);opacity:0}}
+/* panel de capacitaciones: cristal */
+.sc{position:fixed;inset:0;z-index:170;background:rgba(3,5,10,.55);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.sc.on{opacity:1;visibility:visible}
+.dr{position:fixed;top:0;right:0;height:100%;width:min(480px,100vw);z-index:180;transform:translateX(105%);transition:transform .55s cubic-bezier(.22,1,.36,1);background:rgba(13,20,36,.74);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border-left:1px solid rgba(190,205,235,.18);box-shadow:-30px 0 80px rgba(0,0,0,.6);padding:30px 28px 40px;overflow:auto}.dr.on{transform:none}
+.dr .x{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln);background:rgba(190,205,235,.06);color:var(--tx);cursor:pointer;font-size:14px;transition:.25s}.dr .x:hover{background:var(--ac);color:#0A0F1A}
+.dr .eyebrow{color:var(--c,var(--tx3));margin-top:6px}.dr h3{font-size:clamp(28px,4vw,38px);margin-bottom:26px;letter-spacing:-.03em;color:#fff}
+.dr h5{font:500 12px var(--mo);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin:26px 0 12px}
+.ti{display:block;position:relative;padding:14px 44px 14px 16px;border-radius:16px;border:1px solid rgba(190,205,235,.16);background:rgba(190,205,235,.07);text-decoration:none;margin-bottom:10px;transition:transform .25s,border-color .25s,background .25s}
+a.ti:hover{transform:translateX(-4px);border-color:rgba(216,190,134,.6);background:rgba(216,190,134,.09)}
+.ti b{display:block;font-weight:500;font-size:15.5px;line-height:1.3;color:#fff}.ti span{display:block;font-size:13px;color:var(--tx2);margin-top:3px}.ti i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--ac)}
+.nt{color:var(--tx2);font-size:14.5px;padding:14px 16px;border-radius:14px;border:1px dashed var(--ln)}
+.ev2{list-style:none;display:grid;gap:10px}.ev2 li{position:relative;padding-left:20px;color:var(--tx2);font-size:15px;line-height:1.55}.ev2 li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--ac)}
+
+/* visor de imágenes */
+.lb{position:fixed;inset:0;z-index:170;display:none;align-items:center;justify-content:center;padding:4vh 4vw;background:rgba(3,5,10,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:zoom-out}.lb.on{display:flex}.lb img{max-width:100%;max-height:92vh;border-radius:14px;box-shadow:0 40px 120px rgba(0,0,0,.8)}
+/* paleta de comandos */
+.cm{position:fixed;inset:0;z-index:160;display:none;align-items:flex-start;justify-content:center;padding-top:16vh;background:rgba(3,5,10,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.cm.on{display:flex}
+.cb{width:min(560px,92vw);padding:14px;background:rgba(12,18,32,.94)}.cb input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--ln);color:var(--tx);font:400 18px var(--sa);padding:14px 12px;outline:none}
+.cb ul{list-style:none;margin-top:8px;max-height:44vh;overflow:auto}.cb li{padding:12px;border-radius:12px;display:flex;justify-content:space-between;font-size:15px;cursor:pointer;color:var(--tx2)}.cb li.sel,.cb li:hover{background:rgba(var(--ar),.1);color:var(--tx)}.cb li small{color:var(--tx3)}
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}.js .rv.in{opacity:1;transform:none}
+@media(max-width:1000px){.pt{display:none}.ab{grid-template-columns:1fr}.ab figure{max-width:420px}.fg{grid-template-columns:1fr 1fr}.fm.a,.fm.b2,.fm.c,.fm.d,.fm.e{grid-column:span 2;height:auto}.fm .im{height:360px;flex:none}.pr{grid-template-columns:1fr 1fr}.nd{grid-template-columns:1fr}.ev{grid-template-columns:1fr}.fc{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:1000px){.bn{grid-template-columns:1fr 1fr}.bc:nth-child(n){grid-column:span 1;min-height:250px}.sg,.pj,.cg{grid-template-columns:1fr 1fr}.cs{grid-template-columns:1fr;top:calc(84px + var(--i)*10px)}.rs{border-left:0;padding-left:0;border-top:1px solid var(--ln);padding-top:22px}.dm{grid-template-columns:1fr}.dm-u{border-right:0;border-bottom:1px solid var(--ln)}.hp{grid-template-columns:1fr}.kg{grid-template-columns:1fr 1fr}.sr{grid-template-columns:1fr}.scr{display:none}}
+@media(max-width:700px){.fx{grid-template-columns:1fr;gap:12px}}
+@media(max-width:600px){.bn,.sg,.pj,.cg,.kg{grid-template-columns:1fr}.ln a:nth-child(n+3){display:none}.k{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+.wa{position:fixed;right:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);z-index:90;display:inline-flex;align-items:center;gap:10px;padding:13px 20px 13px 16px;border-radius:999px;background:rgba(11,17,29,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(216,190,134,.55);color:#F2F0EA;font:500 15px Geist,system-ui,sans-serif;text-decoration:none;box-shadow:0 12px 32px rgba(0,0,0,.45);transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s,background .25s}
+.wa svg{width:22px;height:22px;color:#D8BE86;flex:none}
+.wa:hover{transform:translateY(-3px);border-color:#D8BE86;background:rgba(16,23,37,.92)}
+.wa:focus-visible{outline:2px solid #D8BE86;outline-offset:3px}
+.wa::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid #D8BE86;opacity:0;animation:waP 3s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes waP{0%{opacity:.6;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.18)}}
+.b .wi{width:18px;height:18px;margin-right:8px;vertical-align:-3px}
+@media(max-width:600px){.wa{padding:14px}.wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.wa::after{animation:none}.wa{transition:none}}
+</style>
+</head>
+<body>
+<div class="pl" id="pl" aria-hidden="true"><svg viewBox="0 0 200 120"><path class="px1" pathLength="1" d="M72 16V72C72 90 58 98 40 90"/><path class="px2" pathLength="1" d="M118 16V98H158"/><path class="px3" pathLength="1" d="M8 72C38 28 58 112 94 62S150 24 192 52"/><circle class="px4" cx="192" cy="52" r="5.5"/></svg><div class="pc" id="pcn">000</div></div>
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="thr" aria-hidden="true"></canvas><div class="vg" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="pg" aria-hidden="true"></div>
+<nav class="nv gl" aria-label="Secciones"><a class="lg" href="#inicio"><svg class="mk" viewBox="0 0 200 120" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M72 16V72C72 90 58 98 40 90" stroke="#F2F0EA" stroke-width="11"/><path d="M118 16V98H158" stroke="#F2F0EA" stroke-width="11"/><path d="M8 72C38 28 58 112 94 62S150 24 192 52" stroke="#D8BE86" stroke-width="4"/><circle cx="192" cy="52" r="7" fill="#D8BE86" stroke="none"/></svg>Jesús Luna</a><div class="ln"><a href="#sobre-mi">Sobre mí</a><a href="#impacto">Impacto</a><a href="#casos">Casos</a><a href="#diseno">Diseño</a><a href="#credenciales">Credenciales</a></div><button class="k" id="kb" type="button" aria-label="Abrir buscador de secciones">Ctrl K</button><a class="b p" href="#contacto">Hablemos</a></nav>
+
+<main id="main">
+<section class="hero" id="inicio"><div class="w hi">
+<span class="badge gl rv"><i></i>Disponible para conversar · Ciudad de México</span>
+<h1 class="hn" aria-label="Jesús Alfonso Luna"><span><i class="g" style="font-style:normal;white-space:nowrap">Jesús Alfonso</i></span><span><i style="font-style:normal">Luna</i></span></h1>
+<p class="role sf rv">Del hilo al dato: convierto procesos en decisiones.</p>
+<p class="sub rv">Empecé entre telas, procesos y líneas de producción. Hoy convierto los datos de una compañía, vengan de donde vengan, en decisiones para equipos de dirección, finanzas y operación en México y más de 8 países de Latinoamérica.</p>
+<div class="btns rv"><a class="b p" href="#casos">Ver casos de estudio</a><a class="b" href="CV_Jesus_Luna_ATS.pdf" target="_blank" rel="noopener">Ver CV</a><a class="b" href="https://linkedin.com/in/jesusalfluna/" target="_blank" rel="noopener">LinkedIn</a><a class="b" href="https://github.com/lunajesusalfonso-gif" target="_blank" rel="noopener">GitHub</a></div>
+<dl class="fx rv"><div><dt>Hoy</dt><dd>Analista de Business Intelligence en Steren</dd></div><div><dt>Stack</dt><dd>SQL, SAP HANA/BW, Tableau, Python, IA aplicada</dd></div><div><dt>Experiencia</dt><dd>Más de 6 años en BI y datos</dd></div></dl>
+</div>
+<figure class="gl pt rv" id="pt"><img src="assets/foto-perfil.jpg" alt="Retrato de Jesús Alfonso Luna Arceo" width="1000" height="1333"><figcaption><span>Jesús Alfonso Luna</span><i></i><span>CDMX</span></figcaption></figure>
+</section>
+
+<div class="lw" aria-label="Empresas con las que he colaborado"><p>Equipos y marcas con los que he construido</p><div class="mq"><div class="mt" id="mt"></div></div></div>
+
+<section id="sobre-mi"><div class="w ab">
+<figure class="gl rv"><img src="assets/foto-ciudad.jpg" alt="Jesús Alfonso Luna en Ciudad de México" loading="lazy" width="1000" height="1333"></figure>
+<div>
+<span class="eyebrow rv">Sobre mí</span>
+<h2 class="rv">Transformo datos en <em>decisiones.</em></h2>
+<p class="rv">Creo que el verdadero valor de una solución analítica no está en la tecnología que utiliza, sino en su capacidad para ayudar a las personas a <strong>comprender el negocio, tomar mejores decisiones y generar resultados</strong>.</p>
+<p class="rv">Mi trayectoria comenzó en áreas operativas, comerciales y de negocio, donde aprendí que detrás de cada indicador existe un proceso, un objetivo y una decisión. También emprendí, y eso me dio la mirada de quien paga las cuentas. Hoy construyo soluciones analíticas de extremo a extremo: integración de fuentes, automatización, gobierno de información y experiencia de usuario, y presento cada hallazgo como una historia que la dirección entiende y ejecuta.</p>
+<div class="fc rv"><div><b>6+ años</b><span>en BI y datos</span></div><div><b>8+ países</b><span>de Latinoamérica</span></div><div><b>~40</b><span>reportes en producción</span></div></div>
+</div></div></section>
+
+<section id="impacto" style="padding-top:0"><div class="w">
+<span class="eyebrow rv">Impacto</span>
+<h2 class="rv">Resultados que <em>se pueden medir.</em></h2>
+<div class="bn">
+<div class="gl bc rv"><b data-n="44.4" data-d="1" data-s="%">44.4%</b><p>Menos tiempo de carga en Venta Total: de 450 a 250 segundos, con 3 veces más información.</p><div class="bar"><i style="width:44%"></i></div></div>
+<div class="gl bc rv"><b data-n="15" data-p="−" data-s="%">−15%</b><p>Discrepancias eliminadas en la consolidación de ventas regionales con un modelo único de tipo de cambio.</p><svg class="spk" viewBox="0 0 400 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 C60 8 100 18 150 30 S240 48 300 54 S370 57 400 58"/></svg></div>
+<div class="gl bc rv"><b data-n="20" data-s=" h">20 h</b><p>Horas hombre ahorradas cada mes al automatizar la extracción y consolidación de datos.</p></div>
+<div class="gl bc rv"><b data-n="80" data-s="%">80%</b><p>Más velocidad de acceso a la información al desplegar Tableau en México y Colombia.</p></div>
+<div class="gl bc rv"><b data-n="200" data-s="">200</b><p>Usuarios con acceso gobernado a la información, en cerca de 80 libros de Tableau.</p></div>
+<div class="gl bc rv"><b data-n="6" data-s=" años">6 años</b><p>De historia de Sell Out unificados en un solo flujo, con carga incremental diaria.</p></div>
+<div class="gl bc rv"><b data-n="40" data-s="+">40+</b><p>Validaciones documentadas antes de cada liberación, con desviación prácticamente nula.</p></div>
+<div class="gl bc rv"><b data-n="9" data-s="+">9+</b><p>Países que deciden con mis reportes: México y más de 8 de Latinoamérica.</p></div>
+</div></div></section>
+
+<section id="habilidades" style="padding-top:0"><div class="w">
+<span class="eyebrow rv">Habilidades clave</span>
+<h2 class="rv">Datos para <em>decidir mejor.</em></h2>
+<p class="lead rv">Un conjunto integral de competencias técnicas y estratégicas para transformar datos en soluciones.</p>
+<div class="sg">
+<div class="gl sk rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Data Analyst</h3><p>Limpieza, procesamiento y análisis profundo de datos para detectar patrones y generar insights técnicos precisos.</p></div>
+<div class="gl sk rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/><path d="M9 12h6"/></svg></div><h3>Business Analyst</h3><p>Puente entre los datos y el negocio. Identifico necesidades empresariales y propongo soluciones estratégicas rentables.</p></div>
+<div class="gl sk rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></div><h3>Dashboards en Excel</h3><p>Desarrollo de tableros de control dinámicos, automatización con macros y reportes ejecutivos de alto nivel.</p></div>
+<div class="gl sk rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Data Storytelling</h3><p>Capacidad para comunicar hallazgos complejos a través de narrativas visuales claras y persuasivas para cualquier audiencia.</p></div>
+<div class="gl sk rv"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg></div><h3>Diseño UI (Interfaz)</h3><p>Creación de interfaces intuitivas y estéticas que mejoran la experiencia del usuario al interactuar con los datos.</p></div>
+<div class="gl sk rv"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M21 12h-3"/></svg></div><h3>Estrategia y Optimización</h3><p>Transformación de KPIs y métricas en planes de acción concretos para optimizar procesos y resultados.</p></div>
+</div>
+<div class="stk2 rv" id="stk"></div>
+</div></section>
+
+<section id="casos" style="padding-top:0"><div class="w">
+<span class="eyebrow rv">Casos de estudio</span>
+<h2 class="rv">Problemas reales, <em>sistemas que escalan.</em></h2>
+<div>
+<article class="gl cs" style="--i:0"><div><div class="tg"><span>Steren</span><span>2026</span><span>Tableau Prep</span><span>SAP BW</span></div><h3>Reingeniería de Venta Total y Sell Out</h3><dl><div><dt>Reto</dt><dd>Dos procesos críticos de ventas con cargas pesadas: consultas masivas a SAP BW, desconexiones frecuentes, atributos desactualizados, canales físico y digital separados y la necesidad de cuadrar con el reporte financiero mensual.</dd></div><div><dt>Solución</dt><dd>Rediseño en Tableau Prep: fuentes anuales separadas, carga delta en lugar de recargas completas, enriquecimiento de atributos y tipos de cambio desde catálogos únicos, y el modelo anterior como respaldo durante la transición. Validación en dos etapas: contra la versión anterior y contra el reporte financiero.</dd></div></dl></div>
+<div class="rs"><div><small>Resultado</small><b>44.4%</b><p>menos tiempo de carga en Venta Total, 3 veces más información y 6 años de historia de Sell Out unificados con actualización diaria.</p></div><svg viewBox="0 0 300 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M0 12 C50 14 80 40 120 52 S190 62 230 66 S280 70 300 72"/></svg></div></article>
+<article class="gl cs" style="--i:1"><div><div class="tg"><span>Biopappel Scribe</span><span>Ago 2022 a Nov 2024</span><span>México y Colombia</span><span>Tableau</span></div><h3>Tableau a escala nacional</h3><dl><div><dt>Reto</dt><dd>Información comercial lenta de consultar y reportes de cierre de mes que consumían demasiado tiempo.</dd></div><div><dt>Solución</dt><dd>Implementación de Tableau en todo el país y en Colombia sobre estructuras relacionales con SAP y BW, tableros directivos, reportes de cierre automatizados y análisis de precios, embarques y gastos logísticos.</dd></div></dl></div>
+<div class="rs"><div><small>Resultado</small><b>80%</b><p>más velocidad de acceso a la información y reportes de cierre de mes en una quinta parte del tiempo.</p></div><svg viewBox="0 0 300 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M0 72 C50 70 80 54 120 44 S190 26 230 18 S280 8 300 6"/></svg></div></article>
+<article class="gl cs" style="--i:2"><div><div class="tg"><span>Steren</span><span>Nov 2024 a hoy</span><span>Tableau</span><span>Automatización</span></div><h3>Una sola versión de la verdad</h3><dl><div><dt>Reto</dt><dd>Reportes regionales que no cuadraban entre sí por criterios distintos de tipo de cambio, y horas de trabajo manual cada mes para extraer y consolidar la información, con errores que llegaban a los reportes de forecast.</dd></div><div><dt>Solución</dt><dd>Modelo automatizado en Tableau que unifica los criterios de tipo de cambio diario, de cierre de mes y de fecha específica, y flujos automatizados que sustituyen la extracción y la consolidación manual.</dd></div></dl></div>
+<div class="rs"><div><small>Resultado</small><b>−15%</b><p>de discrepancias eliminadas en la consolidación regional y 20 horas hombre ahorradas cada mes.</p></div><svg viewBox="0 0 300 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M0 10 C50 12 80 36 120 48 S190 62 230 66 S280 70 300 72"/></svg></div></article>
+</div></div></section>
+
+<section id="proyectos" style="padding-top:0"><div class="w">
+<span class="eyebrow rv">Galería de proyectos</span>
+<h2 class="rv">Datos crudos, <em>historias visuales.</em></h2>
+<p class="lead rv">Una selección de mis trabajos en Business Intelligence, visualización de datos y automatización.</p>
+<div class="pj">
+<article class="gl pc rv"><div class="pi"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Análisis de venta por estado" loading="lazy" referrerpolicy="no-referrer"></div><div class="pb"><div class="tags"><span>Tableau</span><span>Modelo de datos</span><span>Mapas</span></div><h3>Análisis de Venta por Estado</h3><p>Modelo de datos detallado y general para el análisis geográfico de ventas. Permite visualizar el rendimiento comercial a nivel estatal con gran precisión.</p><a href="https://public.tableau.com/shared/K69C3W89D?:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener">Ver dashboard interactivo ↗</a></div></article>
+<article class="gl pc rv"><div class="pi"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="Monitor de rentabilidad" loading="lazy" referrerpolicy="no-referrer"></div><div class="pb"><div class="tags"><span>Tableau</span><span>Parámetros</span><span>KPIs</span></div><h3>Monitor de Rentabilidad</h3><p>Dashboard avanzado con parámetros dinámicos. Permite analizar la rentabilidad filtrando por estado, cliente y volumen de ventas en tiempo real.</p><a href="https://public.tableau.com/views/Monitorderentabilidad/Descripcingeneral?:language=es-ES&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener">Ver dashboard interactivo ↗</a></div></article>
+<article class="gl pc rv"><div class="pi"><div class="gy"><svg viewBox="0 0 64 64"><circle cx="12" cy="32" r="5"/><circle cx="32" cy="14" r="5"/><circle cx="32" cy="50" r="5"/><circle cx="52" cy="32" r="5"/><path d="M17 30l11-12M17 34l11 12M37 17l11 12M37 47l11-12"/></svg></div></div><div class="pb"><div class="tags"><span>Python</span><span>SQL</span><span>HTML</span></div><h3>Mapa de Linaje de Datos</h3><p>Genera un mapa interactivo de dependencias tabla, script, macro proceso y reporte a partir de scripts SQL, para analizar el impacto de un cambio sin documentación manual.</p><a href="https://lunajesusalfonso-gif.github.io/Mapa_de_Linaje/" target="_blank" rel="noopener">Ver demo interactiva ↗</a></div></article>
+<article class="gl pc rv"><div class="pi"><div class="gy"><svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="36" rx="4"/><path d="M8 22l24 16 24-16"/></svg></div></div><div class="pb"><div class="tags"><span>Python</span><span>SAP HANA</span><span>SMTP</span></div><h3>Envío de datos automatizado</h3><p>Proceso diario que consulta SAP HANA, genera CSV y ZIP y lo distribuye por correo, con registro de ejecución, configuración fuera del código y programación en Windows.</p><a href="https://github.com/lunajesusalfonso-gif/envio-set-de-datos-automatizado" target="_blank" rel="noopener">Ver repositorio ↗</a></div></article>
+<article class="gl pc rv"><div class="pi"><div class="gy"><svg viewBox="0 0 64 64"><path d="M10 14h44M10 28h30M10 42h44M10 56h20"/><path d="M46 24l6 6 8-10"/></svg></div></div><div class="pb"><div class="tags"><span>Python</span><span>pandas</span><span>pytest</span></div><h3>Limpieza de categorías</h3><p>Pipeline que normaliza categorías de un catálogo, elimina duplicados por SKU y entrega un CSV listo para cargar a SQL Server, con pruebas automatizadas.</p><a href="https://github.com/lunajesusalfonso-gif/limpieza-catweb-" target="_blank" rel="noopener">Ver repositorio ↗</a></div></article>
+<article class="gl pc rv"><div class="pi"><div class="gy"><svg viewBox="0 0 64 64"><path d="M8 48h12V32h12V20h12V12h12"/><path d="M8 56h48"/></svg></div></div><div class="pb"><div class="tags"><span>Tableau Prep</span><span>Carga incremental</span></div><h3>Reingeniería de Sell Out</h3><p>Rediseño de un flujo de transacciones de venta: de consultas masivas y recargas completas a flujos modulares con carga incremental. Documentación con datos genéricos.</p><a href="https://github.com/lunajesusalfonso-gif/Reingenierias" target="_blank" rel="noopener">Ver documentación ↗</a></div></article>
+</div></div></section>
+
+<section id="diseno" style="padding-top:0"><div class="w">
+<span class="eyebrow rv">Diseño estratégico</span>
+<h2 class="rv">Diseño que impulsa <em>decisiones.</em></h2>
+<p class="lead rv">Cada tablero nace de una pregunta de negocio: qué decisión hay que tomar y qué necesita ver quien la toma. Diseño estructuras lógicas, uso el color con intención y elimino el ruido para que el dato se entienda en segundos y dé gusto usarlo.</p>
+<div class="pr">
+<article class="gl pn rv"><span class="no">01</span><h3>Estructura lógica</h3><p>De lo general al detalle: primero el KPI, luego la tendencia y al final el desglose. Una pregunta por pantalla y una lectura que sigue el recorrido natural del ojo.</p></article>
+<article class="gl pn rv"><span class="no">02</span><h3>Color con propósito</h3><p>Una base neutra baja la carga cognitiva, el azul transmite confianza y un solo acento cálido dirige la mirada a lo que importa. Verde y rojo solo para estado, siempre con texto o ícono de apoyo.</p><div class="sw"><div><i style="background:#0B111D"></i>Base</div><div><i style="background:#3A4562"></i>Neutro</div><div><i style="background:#5B7FBF"></i>Confianza</div><div><i style="background:#D8BE86"></i>Acento</div><div><i style="background:#5BB38A"></i>Positivo</div><div><i style="background:#D9695F"></i>Alerta</div></div></article>
+<article class="gl pn rv"><span class="no">03</span><h3>Menos ruido</h3><p>Cada elemento debe ganarse su lugar. Quito bordes, rejillas y leyendas innecesarias, etiqueto directo sobre el dato y uso el espacio en blanco como separador.</p></article>
+<article class="gl pn rv"><span class="no">04</span><h3>Que dé gusto usarlo</h3><p>Componentes consistentes, espacios regulares y microinteracciones sutiles. Un layout que se entiende en cinco segundos es el que la gente vuelve a abrir.</p></article>
+</div>
+<div class="gl nd rv" id="nd">
+<div><span class="eyebrow">Ruido visual: antes y después</span><h3>Mismo dato, otra lectura.</h3><p>Con ruido, el ojo busca qué mirar. Sin ruido, el mensaje aparece solo: un color de acento, etiquetas directas y un título que dice la conclusión.</p><div class="tg2" role="group" aria-label="Versión del gráfico"><button type="button" class="on" data-v="0">Con ruido</button><button type="button" data-v="1">Sin ruido</button></div></div>
+<div class="chart" id="chart" role="img" aria-label="Gráfico de ventas por región, mostrado con y sin ruido visual. Datos ficticios.">
+<svg viewBox="0 0 520 320">
+<text class="nz" x="16" y="26" font-size="17" font-weight="800">VENTAS POR REGIÓN 2024 (MXN M)</text>
+<text class="cz" x="16" y="30" font-size="20" font-weight="500">El Centro concentra la mayor venta: 58 M</text>
+<g class="nz"><line class="gridl" x1="50" x2="500" y1="260" y2="260"/><line class="gridl" x1="50" x2="500" y1="205" y2="205"/><line class="gridl" x1="50" x2="500" y1="150" y2="150"/><line class="gridl" x1="50" x2="500" y1="95" y2="95"/><line class="gridl" x1="50" x2="500" y1="50" y2="50"/>
+<rect x="390" y="38" width="12" height="12" fill="#E74C3C"/><text x="406" y="49" font-size="11">Norte</text><rect x="390" y="54" width="12" height="12" fill="#3498DB"/><text x="406" y="65" font-size="11">Centro</text><rect x="390" y="70" width="12" height="12" fill="#2ECC71"/><text x="406" y="81" font-size="11">Sur</text><rect x="390" y="86" width="12" height="12" fill="#F39C12"/><text x="406" y="97" font-size="11">Colombia</text></g>
+<rect class="bar" style="fill:#E74C3C" x="70" y="117" width="72" height="143"/>
+<rect class="bar hl" style="fill:#3498DB" x="170" y="63" width="72" height="197"/>
+<rect class="bar" style="fill:#2ECC71" x="270" y="155" width="72" height="105"/>
+<rect class="bar" style="fill:#F39C12" x="370" y="178" width="72" height="82" />
+<g class="nz" font-size="13" font-weight="800"><text x="94" y="112">42</text><text x="194" y="58">58</text><text x="298" y="150">31</text><text x="398" y="173">24</text></g>
+<text class="cz" x="198" y="56" font-size="20" font-weight="600" style="fill:#D8BE86">58</text>
+<g font-size="13"><text x="86" y="284">Norte</text><text x="185" y="284">Centro</text><text x="298" y="284">Sur</text><text x="382" y="284">Colombia</text></g>
+</svg></div></div>
+<h3 class="sub3 rv">Así se ve el proceso: layouts en Figma</h3>
+<div class="fg">
+<figure class="gl fm a rv" data-z><div class="im"><img src="assets/figma-ventas-periodos.png" alt="Layout Figma: General, venta por periodos" loading="lazy"></div><figcaption><b>General | Venta por periodos</b><span>Panel de filtros, KPI del año en curso y comparativos por categoría y oficina</span></figcaption></figure>
+<figure class="gl fm b2 rv" data-z><div class="im"><img src="assets/figma-kpis-benchmark.png" alt="Layout Figma: KPIs y benchmark" loading="lazy"></div><figcaption><b>KPIs y benchmark</b><span>Resúmenes anual, trimestral y mensual con navegación a detalle</span></figcaption></figure>
+<figure class="gl fm c rv" data-z><div class="im"><img src="assets/figma-acumulado-anual.png" alt="Layout Figma: acumulado anual" loading="lazy"></div><figcaption><b>Acumulado anual</b><span>Selectores laterales, tarjetas de KPI y mapa de ventas</span></figcaption></figure>
+<figure class="gl fm d rv" data-z><div class="im"><img src="assets/figma-cuota-pipeline.png" alt="Layout Figma: cuota y pipeline" loading="lazy"></div><figcaption><b>Cuota y pipeline</b><span>Corte al día anterior, cobertura de cuota y detalle de facturación</span></figcaption></figure>
+<figure class="gl fm e rv" data-z><div class="im"><img src="assets/figma-componentes.png" alt="Librería de componentes en Figma" loading="lazy"></div><figcaption><b>Librería de componentes</b><span>Tarjetas, botones, selectores, interruptores y encabezados reutilizables para mantener un estilo consistente entre tableros</span></figcaption></figure>
+</div>
+<div class="ev">
+<figure class="gl rv" data-z style="margin:0"><img src="assets/powerbi-produccion-anonimo.jpg" alt="Tablero de producción en Power BI" loading="lazy"></figure>
+<div class="rv"><span class="eyebrow">Evidencia</span><h3>Power BI en planta</h3><p>Tableros de seguimiento de producción construidos en Power BI para Grupo Ismark: estatus de modelos, programa de corte y avance por mes. La imagen está difuminada para proteger datos y marcas de clientes. Aquí empezó mi camino de la operación hacia los datos.</p></div>
+</div>
+</div></section>
+
+<section id="trayectoria" style="padding-top:0"><div class="w">
+<span class="eyebrow rv">Trayectoria</span>
+<h2 class="rv">De la planta <em>al tablero ejecutivo.</em></h2>
+<div class="tl" id="tl"><div class="thr" aria-hidden="true"><i></i></div>
+<article class="gl hp rv"><time>Origen</time><div><h3>Ingeniería Textil</h3><p class="rl">Instituto Politécnico Nacional, 2013 a 2017</p><ul><li>Formación en procesos, que me enseñó a pensar en sistemas antes que en reportes.</li><li>En paralelo cofundé <strong>Auto Shop</strong>, autobutique de seguridad y sonido automotriz que llegó a clientes en varios estados.</li><li>Hoy curso <strong>Ingeniería en Ciencia de Datos</strong> en la UVM.</li></ul></div></article>
+<article class="gl hp rv"><time>Oct 2017 a Ago 2018</time><div><h3>Grupo BBL</h3><p class="rl">Analista de Calidad</p><ul><li>Implementé el <strong>cuarto de pruebas de colorimetría</strong> para el control de calidad.</li><li>Reportes de calidad de materia prima y auditorías de proceso: mi primer contacto con decidir a partir de datos.</li></ul></div></article>
+<article class="gl hp rv"><time>Ago 2018 a Ago 2020</time><div><h3>Grupo Ismark</h3><p class="rl">Analista de Producción, Ciudad de México</p><ul><li><strong>25% más de eficiencia operativa</strong> con Business Analytics y Power BI.</li><li>Servidor en línea y automatizaciones de Power BI para el seguimiento de producción.</li></ul></div></article>
+<article class="gl hp rv"><time>2020 a 2021</time><div><h3>House of Moon</h3><p class="rl">Fundador, comercio multicategoría</p><ul><li>Gadgets, hogar, cuidado personal y maquillaje con <strong>proveedores internacionales</strong>.</li><li>Durante la pandemia, suministros de salud con distribución en <strong>Puebla, Veracruz y Sinaloa</strong>.</li><li>Marketing digital, desarrollo web y control de inventarios automatizado.</li></ul></div></article>
+<article class="gl hp rv"><time>Oct 2021 a Mar 2022</time><div><h3>Liqui Moly México</h3><p class="rl">Analista de Ventas, Ciudad de México</p><ul><li>KPIs en <strong>Zoho Analytics</strong> para el seguimiento de la cartera.</li><li>Automatización de archivos maestros en Excel para mayor eficiencia operativa.</li></ul></div></article>
+<article class="gl hp rv"><time>Ago 2022 a Nov 2024</time><div><h3>Biopappel Scribe</h3><p class="rl">Analista de Información Comercial, México y Colombia</p><ul><li>Despliegue de Tableau <strong>nacional y en Colombia</strong>, con acceso 80% más rápido.</li><li>Reportes de cierre de mes en <strong>una quinta parte</strong> del tiempo.</li><li>Indicadores comerciales y tableros directivos sobre precios, embarques, gastos logísticos y ventas diarias.</li></ul></div></article>
+<article class="gl hp rv"><time>Nov 2024 a hoy</time><div><h3>Steren</h3><p class="rl">Analista de Business Intelligence, Ciudad de México</p><ul><li><strong>44.4% menos tiempo de carga</strong> en Venta Total y 6 años de historia de Sell Out unificados en Tableau Prep.</li><li><strong>−15% de discrepancias</strong> en la consolidación regional con un modelo único de tipo de cambio.</li><li><strong>20 horas hombre</strong> ahorradas al mes con flujos automatizados.</li><li>Modelo de seguridad de Tableau para <strong>200 usuarios</strong>: roles, permisos heredados, RLS y MFA.</li><li>Más de 40 validaciones documentadas entre SAP BW, SQL Server y Tableau.</li><li>En curso: participo en la migración de BI a Databricks y desarrollé un framework de agentes de IA para acelerarla.</li></ul></div></article>
+<article class="gl hp rv"><time>Siguiente paso</time><div><h3>Liderar la estrategia de BI.</h3><p class="rl">Hacia arquitectura analítica y consultoría estratégica en LATAM.</p><a class="b p" href="#contacto">Construyámoslo juntos</a></div></article>
+</div></div></section>
+
+<section id="credenciales" style="padding-top:0"><div class="w">
+<span class="eyebrow rv">Certificaciones y licencias</span>
+<h2 class="rv">Credenciales <em>que puedes verificar.</em></h2>
+<p class="lead rv">Cada credencial valida mis competencias en Análisis de Datos, Business Intelligence y Visualización.</p>
+<div class="fl2" id="fl2" role="group" aria-label="Filtrar por área"></div>
+<div class="cg" id="cg"></div>
+<div class="mre"><button class="tag sm" id="more" type="button"></button></div>
+<p class="oth"><strong>También:</strong> Tableau Professional, Zoho Analytics, Metodologías ágiles (5’s).</p>
+<div class="kg">
+<div class="gl kc rv"><small>En curso</small><h3>Ingeniería en Ciencia de Datos</h3><p style="font-size:14px;color:var(--tx3)">Universidad del Valle de México</p></div>
+<div class="gl kc rv"><small>2013 a 2017</small><h3>Ingeniería Textil</h3><p style="font-size:14px;color:var(--tx3)">Instituto Politécnico Nacional</p></div>
+<a class="gl kc rv" href="https://drive.google.com/file/d/1K6NDWRzq3k7GVFgaxJXFr5XxLM7Khxar/view" target="_blank" rel="noopener"><small>Taller técnico</small><h3>Introducción al análisis de datos</h3><em>Ver grabación ↗</em></a>
+<a class="gl kc rv" href="https://drive.google.com/file/d/1729sfni7OPCQXiJC_kX73TQJw6JwfwXb/view" target="_blank" rel="noopener"><small>Capacitación avanzada</small><h3>Dominando herramientas de BI</h3><em>Ver grabación ↗</em></a>
+</div></div></section>
+
+<section id="voces" style="padding-top:0"><div class="w">
+<span class="eyebrow rv">Voces</span>
+<h2 class="rv">Cómo me <em>describen.</em></h2></div>
+<div class="tq rv" id="tq" aria-label="Testimonios en movimiento. Pasa el cursor para pausar."></div>
+</section>
+
+<section id="contacto"><div class="w ct">
+<h2 class="rv">Hablemos.</h2>
+<p class="sf rv">Si tu equipo necesita datos confiables para decidir, conversemos.</p>
+<div class="btns rv"><a class="b p" href="https://wa.me/525586782084?text=Hola%20Jes%C3%BAs%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener"><svg class="wi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c.2-.5.6-.6.9-.6h.5l.9 2.1-.7.9c.6 1.2 1.5 2.1 2.7 2.7l.9-.7 2.1.9v.5c0 .3-.1.7-.6.9-1.6.7-4.4-.6-5.9-2.4C9.1 11.8 8.4 9.9 9 8.6z" fill="currentColor" stroke="none"/></svg>Escríbeme por WhatsApp</a><a class="b" href="mailto:lunajesusalfonso@gmail.com">Enviar correo</a><a class="b" href="https://linkedin.com/in/jesusalfluna/" target="_blank" rel="noopener">LinkedIn</a><a class="b" href="https://github.com/lunajesusalfonso-gif" target="_blank" rel="noopener">GitHub</a><a class="b" href="CV_Jesus_Luna_ATS.pdf" target="_blank" rel="noopener">Ver CV</a></div>
+<div class="ci"><div><small>Ubicación</small>Ciudad de México</div><div><small>WhatsApp</small><a href="https://wa.me/525586782084?text=Hola%20Jes%C3%BAs%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener">+52 55 8678 2084</a></div><div><small>Correo</small><a href="mailto:lunajesusalfonso@gmail.com">lunajesusalfonso@gmail.com</a></div></div>
+</div></section>
+</main>
+<a class="wa" href="https://wa.me/525586782084?text=Hola%20Jes%C3%BAs%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar." target="_blank" rel="noopener" aria-label="Escríbeme por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c.2-.5.6-.6.9-.6h.5l.9 2.1-.7.9c.6 1.2 1.5 2.1 2.7 2.7l.9-.7 2.1.9v.5c0 .3-.1.7-.6.9-1.6.7-4.4-.6-5.9-2.4C9.1 11.8 8.4 9.9 9 8.6z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
+<footer class="f"><div class="w"><span>Jesús Alfonso Luna, Ciudad de México</span><span>© 2026</span></div></footer>
+
+<div class="sc" id="sc"></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-label="Capacitaciones de la habilidad"></aside>
+<div class="lb" id="lb" role="dialog" aria-label="Imagen ampliada"><img id="lbi" alt=""></div>
+<div class="cm" id="cm" role="dialog" aria-modal="true" aria-label="Buscar sección"><div class="gl cb"><input id="ci" type="text" placeholder="Ir a una sección…" autocomplete="off"><ul id="cl"></ul></div></div>
+
+<script>
+(function(){
+var d=document,R=d.documentElement,rmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))}
+function E(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+if(!rmo)R.classList.add("js");
+/* Preloader: el hilo se teje mientras sube el contador */
+(function(){var pl=$("#pl")[0],pn=$("#pcn")[0];if(!pl)return;if(rmo){pl.classList.add("out");return}
+var t0=null;function f(t){t0=t0||t;var k=Math.min((t-t0)/2200,1);pn.textContent=("00"+Math.round(k*100)).slice(-3);if(k<1)requestAnimationFrame(f);else setTimeout(function(){pl.classList.add("out")},250)}requestAnimationFrame(f)})();
+
+/* Logos de empresas (carrusel) */
+var LG=[["Grupo BBL","https://bbl.mx/images/site/logo-65.png"],["Grupo Ismark","https://ismark.com.mx/wp-content/uploads/2016/08/logo2.png"],["Liqui Moly","https://liquimolystore.com/cdn/shop/files/logo_liqui_moly.png?v=1614297689&width=90"],["Biopappel Scribe","https://biopappel.com/wp-content/uploads/2022/07/scribe-logo-1.png"],["Steren","https://www.steren.com.mx/media/logo/stores/1/logo_2.png"]];
+var lh=LG.map(function(l){return '<div class="lc"><img src="'+l[1]+'" alt="'+E(l[0])+'" loading="lazy" referrerpolicy="no-referrer"><span>'+E(l[0])+'</span></div>'}).join("");
+$("#mt")[0].innerHTML=lh+lh+lh+lh;
+$("#mt img").forEach(function(im){im.addEventListener("error",function(){im.parentNode.classList.add("nf")})});
+
+/* Testimonios: una fila sobria */
+var T=[["Valeria X. Pérez","VP","Ing. Textil y Marketing Digital","Su capacidad de análisis estratégico es brillante. Logra soluciones que impactan positivamente en <strong>áreas comerciales y atención al usuario</strong>."],
+["Ana Luna","AL","Analista de Compras Jr.","Creó un tablero dinámico para el <strong>monitor de utilidad</strong> que aportó gran valor estratégico. Mi equipo quedó fascinado."],
+["César Pérez","CP","Diseñador de Comunicación Gráfica","Talento especial para el <strong>diseño de interfaces</strong>. Sabe comunicar datos complejos de forma visual y accesible."],
+["Angel Reyes","AR","Colaborador estratégico","Su <strong>mentalidad de negocio</strong> y energía profesional impulsan al equipo a alcanzar objetivos ambiciosos."],
+["Líderes de Scribe","SC","Directivos, Biopappel Scribe","Un gran elemento. Sus análisis superan las expectativas y aportan <strong>claridad y dirección</strong> en la toma de decisiones."]];
+var th=T.map(function(t){return '<blockquote class="gl"><p>'+t[3]+'</p><div class="au"><div class="av">'+t[1]+'</div><div><h4>'+E(t[0])+'</h4><span>'+E(t[2])+'</span></div></div></blockquote>'}).join("");
+$("#tq")[0].innerHTML='<div class="tr">'+th+th+th+th+'</div>';
+
+/* Capacitaciones: fuente única para las tarjetas y para el panel de habilidades */
+var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function fd(s){if(!s)return "";var p=s.split("-"),m=MES[+p[1]-1];return m.charAt(0).toUpperCase()+m.slice(1)+" "+p[0]}
+function CR(id){return "https://coursera.org/verify/"+id}
+var ML="https://learn.microsoft.com/api/achievements/share/es-mx/alfonsoluna-2423/";
+var LU={uvm:["UVM","https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Logo_UVM.jpg/1200px-Logo_UVM.jpg"],bbva:["BBVA","https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/BBVA_2019.svg/1024px-BBVA_2019.svg.png"],ms:["Microsoft","https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg"],g:["Google","https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg"],an:["Universidad de los Andes","https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/University_of_Los_Andes_logo.svg/960px-University_of_Los_Andes_logo.svg.png"],hk:["HKUST","https://www.logo.wine/a/logo/Hong_Kong_University_of_Science_and_Technology/Hong_Kong_University_of_Science_and_Technology-Logo.wine.svg"],uab:["UAB","https://upload.wikimedia.org/wikipedia/commons/1/1a/Logo_uab.png"],mq:["Macquarie","https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Macquarie_University.png/1200px-Macquarie_University.png"],co:["Coursera","https://upload.wikimedia.org/wikipedia/commons/9/97/Coursera-Logo_600x600.svg"],ibm:["IBM","https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg"],meta:["Meta","https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg"],db:["Databricks","https://upload.wikimedia.org/wikipedia/commons/6/63/Databricks_Logo.png"]};
+var AR={bi:"Datos y BI",ds:"Ciencia de datos e IA",py:"Python",sec:"Nube y seguridad",com:"Liderazgo y comunicación"};
+/* [nombre, emisor, logo, fecha AAAA-MM, enlace, área, etiquetas, nota, etiqueta de fecha, extra] */
+var TR=[
+["AI/BI for Data Analysts (en español)","Databricks Academy","db","2026-10","assets/certificados/databricks-aibi-analistas.pdf","bi",["dbx","da","viz"]],
+["Modelos predictivos con aprendizaje automático","Universidad de los Andes","an","2026-08",CR("YC3U0DO8YU0J"),"ds",["ml","stats"]],
+["Ethics of Artificial Intelligence","Politecnico di Milano","","2026-07",CR("7IK5IA7I50GJ"),"ds",["ethics"]],
+["Technologies and platforms for Artificial Intelligence","Politecnico di Milano","","2026-07",CR("NRJUGNKHJJTC"),"ds",["agents"]],
+["Python para Ciencia de Datos","Pontificia Universidad Católica de Chile","","2026-05",CR("KNGAGHEYRSB4"),"py",["py","pd"]],
+["Implement Platform Protection","Microsoft","ms","2026-04",CR("C9ZRCXG6CSF0"),"sec",["cyb","mfa","roles"]],
+["Introduction to Big Data with Spark and Hadoop","IBM","ibm","2026-04",CR("920YMU7O5TV1"),"ds",["bd","dbx"]],
+["Estructuras de datos de Python","University of Michigan","","2026-04",CR("JMZK790VQKIY"),"py",["py"]],
+["Geographical Information Systems, Part 1","École Polytechnique Fédérale de Lausanne","","2026-04",CR("L823NQOV81R6"),"ds",["gis"]],
+["Machine Learning Algorithms: Supervised Learning Tip to Tail","Alberta Machine Intelligence Institute","","2026-04",CR("CW41TIBJY61G"),"ds",["ml"]],
+["Secure & Scalable Cloud Infrastructure with Microsoft Azure","Microsoft","ms","2026-04",CR("V1LZKOKDTBVG"),"sec",["az","cyb"]],
+["Ley de protección de datos. Conoce tus derechos","Universitat Autònoma de Barcelona","uab","2026-04",CR("Q7O9BH7LW5MF"),"sec",["priv"]],
+["Data & Cybersecurity","Campus BBVA","bbva","2025-12",CR("CCSDVSLGGGY0"),"sec",["cyb","roles"]],
+["Introduction to Microsoft Azure Cloud Services","Microsoft","ms","2025-12",CR("YU7Z0BVNOZ5R"),"sec",["az"]],
+["Python and Statistics for Financial Analysis","The Hong Kong University of Science and Technology","hk","2025-08",CR("XY1SOYHW3ALL"),"py",["py","pd","stats"]],
+["Statistics Foundations","Meta","meta","2025-08",CR("JK3ZD1ICI1Q2"),"ds",["stats"]],
+["Fundamentos de estadística aplicada","Universidad de los Andes","an","2025-08",CR("KDGNEY5BT7RE"),"ds",["stats"]],
+["Preparar datos para la exploración","Google Career Certificates","g","2025-04",CR("41PL9QCSPS6A"),"bi",["sql","etl","da"]],
+["Formula preguntas para tomar decisiones basadas en datos","Google Career Certificates","g","2025-04",CR("8TMXZ9EEZUNY"),"bi",["da"]],
+["Habilidades directivas para la era digital","Universidad del Valle de México","uvm","2025-04","https://go.uvm.mx/validarDiplomaDigital?c=s%2FToqbeaQdVj3WbH6LGbzEd5PqHB6G8OhuUs02648%2F1GtbAYT%2FlgzfN1spOILc7AFaYxLOBDOIYqxQCiw7KNQA%3D%3D","com",["lead"]],
+["Aspectos básicos: Datos, datos, en todas partes","Google Career Certificates","g","2025-03",CR("5OBK93KYV7CZ"),"bi",["da"]],
+["Integración y preparación de datos","Universidad de los Andes","an","2024-10",CR("0O34O5TAR42T"),"bi",["sql","model","etl","da"]],
+["Big Data: visualización de datos","Universitat Autònoma de Barcelona","uab","2024-10",CR("PVA1WZ51Y7N9"),"bi",["viz","bd"],"Curso de 20 h"],
+["Storytelling and influencing: Communicate with impact","Macquarie University","mq","2024-10",CR("FY8X6J28MQNP"),"com",["story","lead"]],
+["Introducción a la ciencia de datos aplicada","Universidad de los Andes","an","2024-09",CR("RO2GNSPTGPSR"),"ds",["da","ml"]],
+["Overview of Data Visualization","Coursera Project Network","co","2024-09",CR("YF8SA5PIX0IF"),"bi",["viz"],"Proyecto"],
+["Storytelling With Data","Coursera Project Network","co","2024-09",CR("WFZ65ONZF6BU"),"com",["story","viz"],"Proyecto"],
+["Análisis de datos con Power BI","Microsoft Learning","ms","2019-09",ML+"XZ49X42Y?sharingId=C35C48E59C0A67BF","bi",["pbi","da"],"","17/09/2019"],
+["Creación y utilización de informes analíticos con Power BI","Microsoft Learning","ms","2019-09",ML+"8UQ4U3WF?sharingId=C35C48E59C0A67BF","bi",["pbi","viz"],"Con trofeo","17/09/2019"],
+["Modelar datos en Power BI","Microsoft Learning","ms","2019-09",ML+"JGAMCAGT?sharingId=C35C48E59C0A67BF","bi",["pbi","model"],"","Completado"],
+["Consumo de datos con Power BI","Microsoft Learning","ms","2019-09",ML+"V49Z6V4M?sharingId=C35C48E59C0A67BF","bi",["pbi"],"","Completado"],
+["Tableau Professional","Salesforce","","","","bi",["tab"],"","",1],
+["Zoho Analytics","Zoho","","","","bi",["zoho"],"","",1],
+["Metodologías ágiles y 5S","Instituto Politécnico Nacional","","","","com",["lead"],"","",1]
+];
+var TRC=TR.filter(function(t){return !t[9]}).sort(function(a,b){return a[3]<b[3]?1:a[3]>b[3]?-1:0});
+$("#credenciales .lead")[0].textContent=TRC.length+" credenciales verificables en datos, BI, ciencia de datos, Python, nube y liderazgo.";
+var cf="all",cx=false,PAGE=9;
+var SH={"Pontificia Universidad Católica de Chile":"PUC Chile","École Polytechnique Fédérale de Lausanne":"EPFL","Alberta Machine Intelligence Institute":"Amii","Politecnico di Milano":"Polimi","Instituto Politécnico Nacional":"IPN"};
+function cardH(c){var l=LU[c[2]],lab=c[8]||fd(c[3]),m=[lab].concat(c[7]?[c[7]]:[]);return '<article class="gl ce"><div class="il'+(l?'':' nf')+'">'+(l?'<img src="'+l[1]+'" alt="'+E(l[0])+'" loading="lazy" referrerpolicy="no-referrer">':'')+'<span>'+E(l?l[0]:(SH[c[1]]||c[1]))+'</span></div><h3>'+E(c[0])+'</h3><p class="is">'+E(c[1])+'</p><div class="mt2">'+m.map(function(x){return "<span>"+E(x)+"</span>"}).join("")+'</div><a href="'+c[4]+'" target="_blank" rel="noopener" aria-label="Ver credencial: '+E(c[0])+'">Ver credencial ↗</a></article>'}
+function drawC(){var L=TRC.filter(function(c){return cf==="all"||c[5]===cf}),show=cx?L:L.slice(0,PAGE);
+$("#cg")[0].innerHTML=show.map(cardH).join("");
+$("#cg img").forEach(function(im){im.addEventListener("error",function(){im.parentNode.classList.add("nf")})});
+var mo=$("#more")[0];mo.style.display=L.length>PAGE?"":"none";mo.textContent=cx?"Ver menos":"Ver las "+(L.length-PAGE)+" restantes"}
+function drawF(){var cn={all:TRC.length};TRC.forEach(function(c){cn[c[5]]=(cn[c[5]]||0)+1});
+$("#fl2")[0].innerHTML=[["all","Todas"]].concat(Object.keys(AR).map(function(k){return [k,AR[k]]})).map(function(a){return '<button type="button" class="tag sm'+(cf===a[0]?' on':'')+'" data-f="'+a[0]+'">'+E(a[1])+'<b class="n">'+cn[a[0]]+'</b></button>'}).join("")}
+$("#fl2")[0].addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cf=b.dataset.f;cx=false;drawF();drawC()});
+$("#more")[0].addEventListener("click",function(){cx=!cx;drawC()});
+drawF();drawC();
+
+
+/* Reveal y contadores */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
+$(".rv").forEach(function(el,i){el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,n=+el.dataset.n,dc=+el.dataset.d||0,s=el.dataset.s||"",t0=null;(function f(t){t0=t0||t;var k=Math.min((t-t0)/1800,1),v=n*(1-Math.pow(1-k,4));el.textContent=(el.dataset.p||"")+v.toFixed(dc)+s;if(k<1)requestAnimationFrame(f)})(performance.now())})},{threshold:.6});
+$("[data-n]").forEach(function(el){if(!rmo){el.textContent=(el.dataset.p||"")+"0"+(el.dataset.s||"");co.observe(el)}});
+$(".bar i").forEach(function(i){if(rmo)return;i.style.transform="scaleX(0)";i.style.transition="transform 1.8s cubic-bezier(.2,.8,.2,1)";var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){i.style.transform="scaleX(1)";o.disconnect()}},{threshold:.5});o.observe(i)});
+
+/* Titular, progreso, nav, hilo de la trayectoria */
+$(".hn i").forEach(function(el){el.innerHTML=el.textContent.split("").map(function(c,i){return c===" "?" ":'<span class="ch" style="transition:transform 1.3s cubic-bezier(.2,.8,.2,1) '+(i*35)+'ms,opacity 1s '+(i*35)+'ms;transform:translateY(110%);opacity:0">'+c+"</span>"}).join("")});
+requestAnimationFrame(function(){setTimeout(function(){$(".hn .ch").forEach(function(c){c.style.transform="none";c.style.opacity=1})},rmo?150:2500)});
+var pg=$(".pg")[0],nv=$(".nv")[0],ls=0,tl=$("#tl")[0];
+function onS(){var y=scrollY,h=R.scrollHeight-innerHeight;pg.style.transform="scaleX("+(h>0?y/h:0)+")";nv.classList.toggle("hd",y>ls&&y>260);ls=y;var b=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.6-b.top)/b.height));tl.style.setProperty("--p",(p*100)+"%")}
+var tk=0;addEventListener("scroll",function(){if(!tk){tk=1;requestAnimationFrame(function(){tk=0;onS()})}},{passive:true});onS();
+
+/* Spotlight, cursor, botones magnéticos */
+if(matchMedia("(pointer:fine)").matches&&!rmo){var cu=d.createElement("div");cu.className="cu";d.body.appendChild(cu);addEventListener("pointermove",function(e){cu.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)"});d.addEventListener("pointerover",function(e){cu.classList.toggle("big",!!(e.target.closest&&e.target.closest("a,button")))});
+$(".b").forEach(function(el){el.addEventListener("pointermove",function(e){var b=el.getBoundingClientRect();el.style.transform="translate("+((e.clientX-b.left-b.width/2)*.2)+"px,"+((e.clientY-b.top-b.height/2)*.2)+"px)"});el.addEventListener("pointerleave",function(){el.style.transform=""})})}
+
+/* Gráfico con ruido / sin ruido */
+var chart=$("#chart")[0],tgb=$(".tg2 button");
+function setV(v){chart.classList.toggle("clean",v===1);tgb.forEach(function(b){b.classList.toggle("on",+b.dataset.v===v)})}
+tgb.forEach(function(b){b.addEventListener("click",function(){setV(+b.dataset.v)})});
+var ndo=new IntersectionObserver(function(es){if(es[0].isIntersecting){ndo.disconnect();if(!rmo)setTimeout(function(){setV(1)},1800);else setV(1)}},{threshold:.5});ndo.observe($("#nd")[0]);
+
+/* Visor de imágenes y retrato con inclinación suave */
+var lb=$("#lb")[0],lbi=$("#lbi")[0];
+$("[data-z]").forEach(function(f){f.addEventListener("click",function(){var im=f.querySelector("img");lbi.src=im.src;lbi.alt=im.alt;lb.classList.add("on")})});
+lb.addEventListener("click",function(){lb.classList.remove("on")});
+addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});
+var pt=$("#pt")[0];if(pt&&!rmo){addEventListener("pointermove",function(e){pt.style.setProperty("--ry",((e.clientX/innerWidth-.5)*-8)+"deg");pt.style.setProperty("--rx",((e.clientY/innerHeight-.5)*6)+"deg")})}
+
+/* Paleta de comandos (Ctrl K) */
+var S=[["Inicio","#inicio"],["Sobre mí","#sobre-mi"],["Diseño de interfaz (Figma)","#diseno"],["Impacto","#impacto"],["Habilidades clave","#habilidades"],["Casos de estudio","#casos"],["Galería de proyectos","#proyectos"],["Trayectoria","#trayectoria"],["Certificaciones","#credenciales"],["Voces","#voces"],["Contacto","#contacto"]],cm=$("#cm")[0],ci=$("#ci")[0],cl=$("#cl")[0],ix=0,vis=S;
+function rd(){cl.innerHTML=vis.map(function(s,i){return '<li class="'+(i===ix?"sel":"")+'" data-h="'+s[1]+'">'+E(s[0])+"<small>"+s[1]+"</small></li>"}).join("")}
+function op(){cm.classList.add("on");ci.value="";vis=S;ix=0;rd();setTimeout(function(){ci.focus()},30)}
+function cs(){cm.classList.remove("on")}
+function go(h){cs();var t=d.querySelector(h);if(t)t.scrollIntoView({behavior:rmo?"auto":"smooth"})}
+$("#kb")[0].addEventListener("click",op);
+addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();cm.classList.contains("on")?cs():op()}else if(e.key==="Escape")cs();else if(cm.classList.contains("on")){if(e.key==="ArrowDown"){e.preventDefault();ix=(ix+1)%vis.length;rd()}else if(e.key==="ArrowUp"){e.preventDefault();ix=(ix-1+vis.length)%vis.length;rd()}else if(e.key==="Enter"&&vis[ix])go(vis[ix][1])}});
+ci.addEventListener("input",function(){var q=ci.value.toLowerCase();vis=S.filter(function(s){return s[0].toLowerCase().indexOf(q)>-1});ix=0;rd()});
+cl.addEventListener("click",function(e){var li=e.target.closest("li");if(li)go(li.dataset.h)});
+cm.addEventListener("click",function(e){if(e.target===cm)cs()});
+
+/* Habilidades: etiquetas que abren el panel de capacitaciones */
+var SKG=[["Datos y modelado","#E6CB8E",[["src","Integración de fuentes"],["sql","SQL avanzado"],["model","Modelado de datos"],["etl","ETL"],["prep","Tableau Prep"],["bw","SAP BW"],["hana","SAP HANA"]]],
+["En formación","#7FA6F0",[["dbx","Databricks"],["uc","Unity Catalog"],["mv","Metric Views"],["git","Git y GitHub"]]],
+["Visualización y BI","#6FD1A3",[["tab","Tableau"],["pbi","Power BI"],["zoho","Zoho Analytics"],["xls","Excel avanzado"],["viz","Visualización de datos"],["story","Storytelling con datos"]]],
+["Programación","#F08A7E",[["py","Python"],["pd","pandas"],["pt","pytest"],["auto","Automatización"]]],
+["Ciencia de datos","#B79CF0",[["da","Análisis de datos"],["stats","Estadística aplicada"],["ml","Machine learning"],["bd","Big Data"],["gis","Análisis geoespacial"]]],
+["Gobierno, seguridad y nube","#E6CB8E",[["roles","Roles y permisos"],["rls","Seguridad a nivel fila"],["mfa","MFA"],["priv","Protección de datos"],["cyb","Ciberseguridad"],["az","Azure"]]],
+["IA aplicada","#7FA6F0",[["agents","Agentes de IA"],["sdd","Desarrollo guiado por especificación"],["ethics","Ética de la IA"]]],
+["Gestión y liderazgo","#6FD1A3",[["lead","Liderazgo y adopción"]]]];
+var EV={
+src:["Integración de ERP, SAP HANA, SAP BW, SQL Server, Excel, CSV y archivos planos en un mismo modelo.","Catálogos únicos de atributos y tipos de cambio para que todos los reportes cuadren."],
+sql:["Consultas analíticas sobre SAP HANA y SQL Server con funciones de ventana, CTE y UNION ALL.","Versiones optimizadas de las consultas críticas, con la optimización documentada."],
+model:["Modelos de datos para ventas, finanzas, compras y franquicias, con reglas de negocio homologadas.","Análisis de linaje para cambiar columnas sin romper lo que depende de ellas."],
+etl:["Venta Total: de 450 a 250 segundos y ventana incremental de 2 a 6 meses.","Modelo automatizado de tipo de cambio que eliminó discrepancias del 15% en la consolidación regional.","Sell Out: 6 años de historia con carga delta diaria y recarga completa en unos 30 minutos."],
+prep:["Reingeniería de Venta Total y Sell Out: fuentes anuales, carga delta y enriquecimiento de atributos y tipos de cambio.","Validación en dos etapas: contra el modelo anterior y contra el reporte financiero mensual."],
+bw:["Extracción desde SAP BW y validación de cifras contra SQL Server y Tableau, con más de 40 validaciones documentadas.","Cargas rediseñadas con menor consumo de recursos de SAP BW."],
+hana:["SQL avanzado sobre SAP HANA para ventas, inventarios, compras y promociones.","Proceso diario automatizado en Python que consulta HANA y distribuye el resultado."],
+dbx:["En formación: participo en la migración en curso de la plataforma de BI de Tableau a Databricks.","Certificación AI/BI for Data Analysts de Databricks Academy (2026)."],
+uc:["En formación: gobierno de objetos y permisos dentro de la migración en curso."],
+mv:["En formación: capa de métricas certificadas dentro de la migración en curso."],
+tab:["Desarrollo y mantenimiento de cerca de 40 reportes de ventas, finanzas, compras y franquicias.","Reingeniería de flujos en Tableau Prep para Venta Total y Sell Out.","Implementación nacional y en Colombia, con 80% más velocidad de acceso a la información.","Administración de Tableau Cloud y Tableau Prep."],
+pbi:["Implementación del servidor en línea y automatizaciones de Power BI en Grupo Ismark.","Capacitación al personal en Power BI y Excel."],
+zoho:["KPI estratégicos en Zoho Analytics y administración de Zoho CRM en Liqui Moly."],
+xls:["Tableros dinámicos, automatización con macros y reportes ejecutivos.","Archivos maestros optimizados en tamaño y extracción."],
+viz:["Layouts de dashboard en Figma antes de construir en Tableau o Power BI.","Dos tableros públicos en Tableau Public: venta por estado y monitor de rentabilidad."],
+story:["Presentaciones y reportes diseñados para decisiones directivas nacionales y de Latinoamérica."],
+py:["Automatización semanal de reportes por franquiciatario, con pruebas unitarias y bitácora.","Proyectos personales: envío automatizado de datos, limpieza de catálogo y mapa de linaje."],
+pd:["Pipeline de limpieza y normalización de catálogos con pandas.","Procesamiento de datasets para su envío automatizado."],
+pt:["Pruebas unitarias en proyectos de automatización, con estructura src y tests."],
+git:["En formación: control de versiones para mis proyectos personales de automatización."],
+auto:["20 horas hombre ahorradas al mes al sustituir la extracción y consolidación manual.","Distribución semanal de reportes a franquiciatarios sin intervención manual."],
+da:["Ciclo completo: requerimientos, extracción, modelado, publicación y validación contra la fuente."],
+stats:["Análisis estadístico aplicado a decisiones comerciales en Biopappel Scribe."],
+ml:["En formación: aprendizaje supervisado y modelos predictivos."],
+bd:["Formación en Spark y Hadoop y en visualización de grandes volúmenes de datos."],
+gis:["Formación en sistemas de información geográfica, aplicable al análisis geográfico de ventas por estado."],
+roles:["Modelo de roles con permisos heredados por proyecto y matrices de permisos por país, centro de costo y rol."],
+rls:["Seguridad a nivel fila para 200 usuarios y cerca de 80 libros, por sociedad, canal y centro de costo."],
+mfa:["Guía de configuración y despliegue de autenticación multifactor en Tableau Cloud."],
+priv:["Formación en derechos y protección de datos personales."],
+cyb:["Formación en ciberseguridad y protección de plataformas."],
+az:["Formación en servicios de nube y arquitectura segura en Azure."],
+agents:["Framework de agentes de IA que migra reportes por fases, con puertas de calidad y validación de cifras."],
+sdd:["Especificaciones antes de programar, control de cambios y puertas de calidad en la migración."],
+ethics:["Formación en ética de la inteligencia artificial."],
+lead:["Manuales, guías de inicio rápido y sesiones de adopción para áreas de negocio.","Liderazgo de iniciativas entre BI, compras, finanzas y franquicias."]};
+var TG={},cnt={};TR.forEach(function(t){t[6].forEach(function(k){cnt[k]=(cnt[k]||0)+1})});
+$("#stk")[0].innerHTML=SKG.map(function(g){return '<div class="sr" style="--c:'+g[1]+'"><h4>'+E(g[0])+'</h4><div class="cp">'+g[2].map(function(t){TG[t[0]]={n:t[1],g:g[0],c:g[1]};return '<button type="button" class="tag" data-t="'+t[0]+'" aria-haspopup="dialog"><i class="dot"></i>'+E(t[1])+(cnt[t[0]]?'<b class="n">'+cnt[t[0]]+'</b>':'')+'</button>'}).join("")+'</div></div>'}).join("");
+var dr=$("#dr")[0],sc=$("#sc")[0],lastTag=null;
+function openTag(id,btn){var tg=TG[id];if(!tg)return;lastTag=btn||null;
+var L=TR.filter(function(t){return t[6].indexOf(id)>-1}).sort(function(a,b){return a[3]<b[3]?1:a[3]>b[3]?-1:0});
+var h='<button class="x" type="button" aria-label="Cerrar panel">✕</button><span class="eyebrow" style="--c:'+tg.c+'">'+E(tg.g)+'</span><h3>'+E(tg.n)+'</h3>';
+h+='<h5>Capacitaciones relacionadas'+(L.length?' · '+L.length:'')+'</h5>';
+h+=L.length?L.map(function(t){var meta=E(t[1])+(t[3]||t[8]?" · "+E(t[8]||fd(t[3])):"");return (t[4]?'<a class="ti" href="'+t[4]+'" target="_blank" rel="noopener">':'<div class="ti">')+'<b>'+E(t[0])+'</b><span>'+meta+'</span>'+(t[4]?'<i aria-hidden="true">↗</i></a>':'</div>')}).join(""):'<p class="nt">Sin curso formal registrado: se desarrolló y se aplicó directamente en producción.</p>';
+h+='<h5>Evidencia práctica</h5><ul class="ev2">'+(EV[id]||[]).map(function(x){return "<li>"+E(x)+"</li>"}).join("")+'</ul>';
+dr.innerHTML=h;dr.classList.add("on");sc.classList.add("on");$$(".tag[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===id)});dr.scrollTop=0;setTimeout(function(){var x=dr.querySelector(".x");if(x)x.focus()},60)}
+function closeTag(){dr.classList.remove("on");sc.classList.remove("on");$$(".tag[data-t]").forEach(function(b){b.classList.remove("on")});if(lastTag)lastTag.focus()}
+function $$(s){return $(s)}
+$("#stk")[0].addEventListener("click",function(e){var b=e.target.closest(".tag[data-t]");if(b)openTag(b.dataset.t,b)});
+dr.addEventListener("click",function(e){if(e.target.closest(".x"))closeTag()});
+sc.addEventListener("click",closeTag);
+addEventListener("keydown",function(e){if(e.key==="Escape"&&dr.classList.contains("on"))closeTag()});
+
+/* Resultados: clic para ver cómo se midió */
+var HOW=["Reingeniería en Tableau Prep: tiempo de carga principal de Venta Total antes y después, sobre la misma fuente de control. De 450 a 250 segundos.","","","Estimación propia (Biopappel Scribe): antes, cada reporte requería exportar de BW a Excel, reemplazar datos, revisar fórmulas, validar y enviar. Después, consultas conectadas directo a BW alimentan Tableau. De cinco pasos manuales quedó uno: una quinta parte del tiempo, es decir, 80% menos.","","Seis años de historia de punto de venta consolidados en Tableau Prep, con carga delta diaria y recarga histórica completa en unos 30 minutos.","Documentos de validación y cuadre entre SAP BW, SQL Server y Tableau, con desviación prácticamente nula.",""];
+$(".bc").forEach(function(c,i){if(!HOW[i])return;c.setAttribute("tabindex","0");c.setAttribute("role","button");c.setAttribute("aria-expanded","false");c.insertAdjacentHTML("beforeend",'<span class="hint">Cómo se midió +</span><p class="how">'+E(HOW[i])+'</p>');
+function tg(){var o=c.classList.toggle("open");c.setAttribute("aria-expanded",o);c.querySelector(".hint").textContent=o?"Cerrar −":"Cómo se midió +"}
+c.addEventListener("click",tg);c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}})});
+
+/* Interacciones ligeras: onda al hacer clic e inclinación suave en tarjetas */
+if(!rmo){d.addEventListener("pointerdown",function(e){var r=d.createElement("i");r.className="rp";r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";d.body.appendChild(r);setTimeout(function(){r.remove()},750)});
+var tilt=function(e){var c=e.target.closest&&e.target.closest(".pc,.ce,.sk,.kc");if(!c)return;var b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform="perspective(900px) translateY(-6px) rotateX("+(-y*5).toFixed(2)+"deg) rotateY("+(x*6).toFixed(2)+"deg)"};
+d.addEventListener("pointermove",tilt);
+d.addEventListener("pointerout",function(e){var c=e.target.closest&&e.target.closest(".pc,.ce,.sk,.kc");if(c&&!c.contains(e.relatedTarget))c.style.transform=""})}
+
+/* Fondo del inicio: hilos muy sutiles, solo mientras el inicio está a la vista */
+var cv=$("#thr")[0],g=cv.getContext("2d");if(!g||rmo)return;
+var W,H,hs=[],i,m={x:.5,y:.5,tx:.5,ty:.5},vis=true;
+function rz(){W=innerWidth;H=innerHeight;cv.width=W;cv.height=H}rz();addEventListener("resize",rz);
+for(i=0;i<7;i++)hs.push({o:Math.random()*6.283,f:.5+Math.random()*.8,a:.25+Math.random()*.4,y:.22+i*.09,gold:i===3,sp:.08+Math.random()*.12});
+addEventListener("pointermove",function(e){m.tx=e.clientX/W;m.ty=e.clientY/H});
+new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:0}).observe($("#inicio")[0]);
+var lf=0;function fr(now){requestAnimationFrame(fr);if(!vis||d.hidden||now-lf<40)return;lf=now;var t=now/1000;m.x+=(m.tx-m.x)*.06;m.y+=(m.ty-m.y)*.06;g.clearRect(0,0,W,H);
+for(i=0;i<hs.length;i++){var h=hs[i],base=H*h.y,k=0;g.beginPath();for(var x=-20;x<=W+20;x+=36){var u=x/W,y=base+Math.sin(u*6.283*h.f+t*h.sp+h.o)*H*.05*h.a+(m.y-.5)*H*.03*Math.exp(-Math.pow(u-m.x,2)*6);k?g.lineTo(x,y):g.moveTo(x,y);k=1}
+g.strokeStyle=h.gold?"rgba(216,190,134,.16)":"rgba(170,185,215,.07)";g.lineWidth=1;g.stroke()}}
+requestAnimationFrame(fr);
+})();
+</script>
+</body>
+</html>
