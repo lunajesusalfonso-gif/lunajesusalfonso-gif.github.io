@@ -6,8 +6,8 @@ Sitio estático listo para GitHub Pages. Dirección final: **https://lunajesusal
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | El portafolio (v4 con botón de WhatsApp) |
-| `assets/` | Fotos, layouts de Figma, imagen de Power BI y certificado de Databricks |
+| `index.html` | El portafolio (v5: hero editorial con retrato, collage, cinta tipográfica, banda fotográfica y contacto con foto; animaciones con Motion) |
+| `assets/` | Fotos (`jesus-*.jpg` en uso desde la v5), layouts de Figma, imagen de Power BI y certificado de Databricks |
 | `CV_Jesus_Luna_ATS.pdf` | CV que abre el botón "Ver CV" |
 | `.nojekyll` | Indica a GitHub Pages que sirva los archivos tal cual |
 
