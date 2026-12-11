@@ -320,8 +320,8 @@ html:not(.js) .wdi{transform:none}
 .hero::before{display:none}
 .stage{position:relative;height:clamp(620px,100svh,1000px);overflow:hidden;isolation:isolate}
 .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(0deg,var(--bg),transparent);z-index:4;pointer-events:none}
-.bigw{position:absolute;left:0;right:0;top:19%;z-index:1;text-align:center;pointer-events:none}
-.bw{font-size:17.2vw;font-weight:700;letter-spacing:-.065em;line-height:.8;white-space:nowrap;background:linear-gradient(180deg,#F1DDB0 0%,var(--ac) 45%,rgba(var(--ar),.18) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigw{position:absolute;left:0;right:0;top:15%;z-index:1;text-align:center;pointer-events:none}
+.bw{margin:0;font-size:15.4vw;font-weight:700;letter-spacing:-.065em;line-height:1;padding-top:.06em;white-space:nowrap;background:linear-gradient(180deg,#F1DDB0 0%,var(--ac) 45%,rgba(var(--ar),.18) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bw.rf{transform:scaleY(-1);opacity:.16;-webkit-mask-image:linear-gradient(0deg,#000,transparent 55%);mask-image:linear-gradient(0deg,#000,transparent 55%);margin-top:.02em}
 .bw span{display:inline-block;transform:translateY(60%);opacity:0;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity 1s}
 .stage.go .bw span{transform:none;opacity:1}
@@ -340,7 +340,7 @@ html:not(.js) .wdi{transform:none}
 .sdn{position:absolute;left:50%;bottom:clamp(28px,6%,60px);z-index:6;transform:translateX(-50%);font:500 11px ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--tx3)}
 .stage.go .chip{opacity:1;transform:none}
 .hg2{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:end;margin-top:clamp(20px,3vw,40px)}
-.hg2 .hn{font-size:clamp(50px,7vw,120px)}.hg2 .badge{margin-bottom:24px}.hg2 .sub{margin-top:0}
+.role2{font-size:clamp(40px,5.4vw,86px);font-weight:600;letter-spacing:-.05em;line-height:.98;max-width:14ch}.role2 em{font-family:var(--sf);font-weight:400;color:var(--ac)}.hg2 .badge{margin-bottom:24px}.hg2 .sub{margin-top:0}
 .eyebrow b::before{content:"// "}
 /* casos con número gigante de contorno */
 #casos{counter-reset:cs}.cs{counter-increment:cs}.cs>*{position:relative;z-index:1}
@@ -360,11 +360,11 @@ html:not(.js) .wdi{transform:none}
 <main id="main">
 <section class="hero" id="inicio">
 <div class="stage" id="stage">
-<div class="bigw" aria-hidden="true"><div class="bw" id="bw">PORTAFOLIO</div><div class="bw rf">PORTAFOLIO</div></div>
+<div class="bigw"><h1 class="bw" id="bw" aria-label="Jesús Luna">JESÚS LUNA</h1><div class="bw rf" aria-hidden="true">JESÚS LUNA</div></div>
 <img class="cut" id="cut" src="assets/jesus-recorte.webp" alt="Jesús Alfonso Luna Arceo" width="462" height="794" fetchpriority="high">
 <div class="lab tl" data-t="// Business Intelligence&#10;Data storytelling"></div>
 <div class="lab tr" data-t="SQL · SAP HANA&#10;Tableau · Python //"></div>
-<div class="lab bl2" data-t="Jesús Alfonso Luna"></div>
+<div class="lab bl2" data-t="Ciudad de México"></div>
 <div class="lab br" data-t="2026 //"></div>
 <div class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i>Analista de BI</div>
 <div class="chip gl c1"><b>8+</b><span>años en BI<br>y datos</span></div>
@@ -373,8 +373,7 @@ html:not(.js) .wdi{transform:none}
 </div>
 <div class="w hg2">
 <div><span class="badge gl rv"><i></i>Disponible para conversar · Ciudad de México</span>
-<h1 class="hn" aria-label="Jesús Alfonso Luna"><span><i class="g" style="font-style:normal;white-space:nowrap">Jesús Alfonso</i></span><span><i style="font-style:normal">Luna</i></span></h1>
-<p class="role sf rv">Del hilo al dato: convierto procesos en decisiones.</p></div>
+<p class="role2 rv">Del hilo al dato: <em>convierto procesos en decisiones.</em></p></div>
 <div><p class="sub rv">Empecé entre telas, procesos y líneas de producción. Hoy convierto los datos de una compañía, vengan de donde vengan, en decisiones para equipos de dirección, finanzas y operación en México y más de 8 países de Latinoamérica.</p>
 <div class="btns rv"><a class="b p" href="#casos">Ver casos de estudio</a><a class="b" href="CV_Jesus_Luna_ATS.pdf" target="_blank" rel="noopener">Ver CV</a><a class="b" href="https://linkedin.com/in/jesusalfluna/" target="_blank" rel="noopener">LinkedIn</a><a class="b" href="https://github.com/lunajesusalfonso-gif" target="_blank" rel="noopener">GitHub</a></div>
 <dl class="fx rv"><div><dt>Hoy</dt><dd>Analista de Business Intelligence en Steren</dd></div><div><dt>Stack</dt><dd>SQL, SAP HANA/BW, Tableau, Python, IA aplicada</dd></div><div><dt>Experiencia</dt><dd>Más de 8 años en BI y datos</dd></div></dl></div>
@@ -745,7 +744,7 @@ d.addEventListener("pointerout",function(e){var c=e.target.closest&&e.target.clo
 
 /* v5: entrada del retrato (persianas) cuando termina el preloader */
 (function(){var st=$("#stage")[0];if(!st)return;
-$(".bw").forEach(function(w){w.innerHTML=w.textContent.split("").map(function(c,i){return '<span style="transition-delay:'+(i*45)+'ms">'+c+'</span>'}).join("")});
+$(".bw").forEach(function(w){w.innerHTML=w.textContent.split("").map(function(c,i){return c===' '?'<span style="width:.22em"> </span>':'<span style="transition-delay:'+(i*45)+'ms">'+c+'</span>'}).join("")});
 function type(el,delay){var t=el.getAttribute("data-t").replace(/&#10;/g,"\n");if(rmo){el.textContent=t;el.classList.add("done");return}var i=0;setTimeout(function f(){el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(f,28+Math.random()*40);else setTimeout(function(){el.classList.add("done")},900)},delay)}
 setTimeout(function(){st.classList.add("go");$(".lab").forEach(function(l,k){type(l,900+k*350)})},rmo?0:2300);
 if(!rmo&&matchMedia("(pointer:fine)").matches){var cut=$("#cut")[0],bw=$("#bw")[0].parentNode;st.addEventListener("pointermove",function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cut.style.translate=(x*-18)+"px "+(y*-8)+"px";bw.style.translate=(x*26)+"px "+(y*10)+"px"})}
